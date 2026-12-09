@@ -38,6 +38,21 @@
     <!-- 全局提示条（成功 / 失败），由 JS 控制显示 -->
     <div id="message-bar" class="message-bar" role="status" aria-live="polite" hidden></div>
 
+    <!-- 本地数据损坏时的错误面板：说明原因、保证原始数据未被清除、给出恢复入口 -->
+    <section id="data-error-panel" class="data-error-panel" role="alert" hidden>
+      <h2>本地数据异常，词库暂时不可用</h2>
+      <p class="data-error-reason" id="data-error-reason"></p>
+      <p>程序<strong>没有清除也没有覆盖</strong>您的原始数据，它仍然保存在本机浏览器中。</p>
+      <p class="data-error-actions">
+        恢复方式：点击右上角「<strong>导入 JSON</strong>」，选择此前导出的合法备份文件。<br>
+        校验通过后词库即可恢复正常使用；校验失败则原始数据保持原样。
+      </p>
+      <details class="data-error-raw-box">
+        <summary>查看本机保存的原始内容（只读）</summary>
+        <pre id="data-error-raw"></pre>
+      </details>
+    </section>
+
     <!-- 单词列表：全部由 JS 依据数据动态创建 -->
     <main id="word-list" class="grid"></main>
 

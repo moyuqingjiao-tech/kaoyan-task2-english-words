@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>导入恢复路径测试</title>
+<style>
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; margin:20px; }
+  iframe { width:100%; height:420px; border:1px solid #e5e7eb; border-radius:8px; }
+  button { padding:9px 16px; font-size:14px; margin:10px 0; cursor:pointer; }
+  pre { background:#f3f4f6; padding:12px; border-radius:6px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<h1>导入恢复路径测试（触发主页面真实导入逻辑）</h1>
+<p>下方 iframe 是真实的单词管理页面。点击按钮会把合法备份构造成 File，派发到它的「导入 JSON」输入框，触发 app.js 中真实的 handleImportFile → commit → exitDataError 路径。</p>
+<button id="run">执行导入恢复</button>
+<button id="setbad">先写入损坏数据并重载 iframe</button>
+<pre id="out">结果将显示在这里</pre>
+<iframe id="frame" src="/frontend/index.html"></iframe>
+
+<script>
+var BACKUP = '{"words":[{"word":"apple","meaning":"苹果","partOfSpeech":"n.","example":"I eat an apple every day."},{"word":"book","meaning":"书；书籍","partOfSpeech":"n.","example":"She is reading a book."},{"word":"school","meaning":"学校","partOfSpeech":"n.","example":"The children go to school by bus."},{"word":"water","meaning":"水","partOfSpeech":"n.","example":"Please drink a glass of water."},{"word":"beautiful","meaning":"美丽的；漂亮的","partOfSpeech":"adj.","example":"The flowers are beautiful."}]}';
+// 修正上面故意留的拼写，用正确版本覆盖
+BACKUP = '{"words":[{"word":"apple","meaning":"苹果","partOfSpeech":"n.","example":"I eat an apple every day."},{"word":"book","meaning":"书；书籍","partOfSpeech":"n.","example":"She is reading a book."},{"word":"school","meaning":"学校","partOfSpeech":"n.","example":"The children go to school by bus."},{"word":"water","meaning":"水","partOfSpeech":"n.","example":"Please drink a glass of water."},{"word":"beautiful","meaning":"美丽的；漂亮的","partOfSpeech":"adj.","example":"The flowers are beautiful."}]}';
+
+var out = document.getElementById('out');
+var frame = document.getElementById('frame');
+
+document.getElementById('setbad').onclick = function () {
+  localStorage.setItem('englishLearningTest.words.v1', '{broken');
+  frame.src = '/frontend/index.html?reload=' + Date.now();
+  out.textContent = '已写入 {broken 并重新加载 iframe，请确认 iframe 内显示错误状态后再点「执行导入恢复」。';
+};
+
+document.getElementById('run').onclick = function () {
+  var doc = frame.contentDocument;
+  var input = doc.getElementById('import-file');
+  if (!input) { out.textContent = '失败：找不到文件输入框'; return; }
+
+  var app0 = frame.contentWindow.__wordApp;
+  // 立即取快照，避免引用在异步后被更新
+  var before = { count: app0.getWords().length, err: app0.hasDataError() };
+  out.textContent = '导入前：单词数=' + before.count + '，错误状态=' + before.err;
+
+  var file = new File([BACKUP], 'backup-valid.json', { type: 'application/json' });
+  var dt = new DataTransfer();
+  dt.items.add(file);
+  input.files = dt.files;
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+
+  setTimeout(function () {
+    var app = frame.contentWindow.__wordApp;
+    var words = app.getWords();
+    var msg = doc.getElementById('message-bar');
+    var errPanel = doc.getElementById('data-error-panel');
+    out.textContent =
+      '导入前：单词数=' + before.count + '，错误状态=' + before.err + '\n' +
+      '导入后：单词数=' + words.length + '，错误状态=' + app.hasDataError() + '\n' +
+      '单词列表：' + words.map(function (w) { return w.word; }).join(', ') + '\n' +
+      '提示条：' + (msg ? msg.textContent : '(无)') + '\n' +
+      '错误面板隐藏：' + (errPanel ? errPanel.hidden : '(无)') + '\n' +
+      'localStorage 原始值前 80 字：' + (localStorage.getItem('englishLearningTest.words.v1') || '').slice(0, 80);
+  }, 1200);
+};
+</script>
+</body>
+</html>

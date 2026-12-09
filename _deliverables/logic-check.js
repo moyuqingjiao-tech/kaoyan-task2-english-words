@@ -87,10 +87,30 @@ check('保存空数组 → initialized 仍为 true 且 records 为空数组',
   empty.initialized === true && Array.isArray(empty.records) && empty.records.length === 0);
 
 store.set(S.STORAGE_KEY, '{not json');
-check('损坏数据被识别并报错', (() => { const r = S.load(); return r.initialized && r.records === null && !!r.error; })());
+check('损坏数据被识别为 corrupted=true', (() => {
+  const r = S.load();
+  return r.initialized && r.corrupted === true && r.records === null && !!r.error;
+})());
+check('读取损坏数据时原始内容未被改动', S.getRaw() === '{not json');
+check('正常数据 corrupted=false', (() => {
+  S.save(five);
+  const r = S.load();
+  return r.corrupted === false && Array.isArray(r.records);
+})());
 
 store.set(S.STORAGE_KEY, JSON.stringify({ words: [{ word: 'a', meaning: '', partOfSpeech: 'n.', example: 'x' }] }));
-check('非法本地数据被识别并报错', (() => { const r = S.load(); return r.records === null && !!r.error; })());
+const badRaw = S.getRaw();
+check('字段不全的本地数据被识别为 corrupted=true', (() => {
+  const r = S.load();
+  return r.corrupted === true && r.records === null && !!r.error;
+})());
+check('字段不全时原始内容未被改动', S.getRaw() === badRaw);
+
+store.set(S.STORAGE_KEY, JSON.stringify({ foo: 1 }));
+check('结构不合法的本地数据被识别为 corrupted=true', S.load().corrupted === true);
+
+store.set(S.STORAGE_KEY, '[]');
+check('裸数组结构合法（非损坏）', S.load().corrupted === false && S.load().records.length === 0);
 
 /* ---------- io ---------- */
 check('serialize 输出可读 JSON 且含完整字段', (() => {

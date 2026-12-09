@@ -138,6 +138,51 @@ body {
   border-color: #bfdbfe;
 }
 
+/* ---------- 数据损坏错误面板 ---------- */
+.data-error-panel {
+  margin: 16px 0 0;
+  padding: 18px 20px;
+  background: var(--error-bg);
+  border: 1px solid #fca5a5;
+  border-left: 5px solid var(--danger);
+  border-radius: 10px;
+  color: var(--error-text);
+  font-size: 14px;
+}
+.data-error-panel[hidden] { display: none; }
+.data-error-panel h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: var(--danger);
+}
+.data-error-panel p { margin: 8px 0; }
+.data-error-reason {
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+.data-error-actions {
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 6px;
+  line-height: 1.8;
+}
+.data-error-raw-box { margin-top: 12px; }
+.data-error-raw-box summary { cursor: pointer; font-weight: 600; }
+.data-error-raw-box pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 13px;
+  max-height: 160px;
+  overflow: auto;
+}
+
 /* ---------- 单词卡片 ---------- */
 .grid {
   margin-top: 20px;

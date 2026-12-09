@@ -20,7 +20,8 @@
     words: [],
     keyword: '',
     editingKey: null,   // 正在编辑的原单词键（新增时为 null）
-    pendingDeleteKey: null
+    pendingDeleteKey: null,
+    dataError: null     // localStorage 损坏时的错误信息；非 null 表示处于错误状态
   };
 
   var dom = {};
@@ -38,6 +39,9 @@
     dom.messageBar = $('message-bar');
     dom.list = $('word-list');
     dom.emptyState = $('empty-state');
+    dom.dataErrorPanel = $('data-error-panel');
+    dom.dataErrorReason = $('data-error-reason');
+    dom.dataErrorRaw = $('data-error-raw');
 
     dom.formModal = $('form-modal');
     dom.formTitle = $('form-title');
@@ -135,8 +139,10 @@
   }
 
   function render() {
+    // 双保险：任何情况下都只把数组交给 filter，绝不让 null/undefined 导致崩溃
+    var words = Array.isArray(state.words) ? state.words : [];
     var keyword = Validator.clean(state.keyword);
-    var visible = state.words.filter(function (record) {
+    var visible = words.filter(function (record) {
       return matchesKeyword(record, keyword);
     });
 
@@ -148,7 +154,7 @@
       dom.list.appendChild(createCard(record));
     });
 
-    dom.count.textContent = String(state.words.length);
+    dom.count.textContent = String(words.length);
 
     if (keyword === '') {
       dom.filterHint.hidden = true;
@@ -158,7 +164,11 @@
       dom.filterHint.textContent = '搜索“' + keyword + '”，匹配 ' + visible.length + ' 个';
     }
 
-    if (state.words.length === 0) {
+    if (state.dataError) {
+      // 损坏状态：列表空白，原因与恢复入口由专门的错误面板呈现
+      dom.emptyState.hidden = false;
+      dom.emptyState.textContent = '本地数据异常，词库暂不可用。请按上方提示导入备份恢复。';
+    } else if (words.length === 0) {
       dom.emptyState.hidden = false;
       dom.emptyState.textContent = '词库是空的。点击「+ 新增单词」添加，或用「导入 JSON」恢复数据。';
     } else if (visible.length === 0) {
@@ -168,6 +178,35 @@
       dom.emptyState.hidden = true;
       dom.emptyState.textContent = '';
     }
+  }
+
+  /* ---------------- 数据损坏错误状态 ---------------- */
+
+  /**
+   * 进入数据损坏状态：显示醒目错误面板，说明原始数据未被清除，
+   * 并给出唯一恢复方式（导入备份 JSON）。此状态不写 localStorage。
+   */
+  function enterDataError(reason) {
+    state.dataError = reason || '本地数据异常';
+    state.words = [];
+
+    dom.dataErrorReason.textContent = state.dataError;
+
+    // 只读展示原始内容，用 textContent 防止损坏数据里的 HTML 被执行
+    var raw = Storage.getRaw();
+    dom.dataErrorRaw.textContent = raw === null ? '（无法读取原始内容）' : raw;
+
+    dom.dataErrorPanel.hidden = false;
+    render();
+    showMessage('error', '本地数据异常：' + state.dataError + '。原始数据未被清除，请导入备份恢复。');
+  }
+
+  /** 恢复成功后退出错误状态，恢复正常操作 */
+  function exitDataError() {
+    state.dataError = null;
+    dom.dataErrorPanel.hidden = true;
+    dom.dataErrorReason.textContent = '';
+    dom.dataErrorRaw.textContent = '';
   }
 
   /* ---------------- 提交数据变更 ---------------- */
@@ -205,6 +244,11 @@
   }
 
   function openAdd() {
+    // 损坏状态下禁止新增：否则 commit 会用空词库覆盖用户尚未决定如何处理的原始数据
+    if (state.dataError) {
+      showMessage('error', '本地数据异常，暂不能新增。请先导入备份恢复，或清除本机数据后重新开始。');
+      return;
+    }
     state.editingKey = null;
     openForm('新增单词', null);
   }
@@ -353,8 +397,19 @@
         return;
       }
 
-      // 只有全部校验通过，才替换数据
-      commit(parsed.records, '已成功导入 ' + parsed.records.length + ' 个单词（来自 ' + file.name + '）');
+      // 只有全部校验通过，才替换数据。
+      // 若当前处于损坏状态，这次合法导入就是用户选择的恢复方式：
+      // commit 会先把新数据写入 localStorage（覆盖损坏内容），再恢复正常界面。
+      var wasCorrupted = !!state.dataError;
+      if (commit(parsed.records,
+          wasCorrupted
+            ? '已从备份恢复 ' + parsed.records.length + ' 个单词，损坏数据已被替换'
+            : '已成功导入 ' + parsed.records.length + ' 个单词（来自 ' + file.name + '）')) {
+        if (wasCorrupted) {
+          exitDataError();
+          render();   // 以正常状态重绘，移除损坏提示
+        }
+      }
     }).catch(function (error) {
       showMessage('error', '导入失败，原数据未改动。' + error.message);
     }).then(function () {
@@ -397,15 +452,18 @@
       return;
     }
 
+    if (stored.corrupted || stored.records === null) {
+      // 数据损坏（或任何非预期地拿不到数组）：进入错误状态。
+      // 关键点：不重新导入初始词库、不写 localStorage、不清除原始数据。
+      enterDataError(stored.error || '本地数据结构不正确');
+      return;
+    }
+
     if (stored.initialized) {
-      // 已经保存过：直接用本地数据（包括空数组）
+      // 已经保存过，且数据合法：直接用本地数据（包括空数组）
       state.words = stored.records;
       render();
-      if (stored.error) {
-        showMessage('error', stored.error);
-      } else {
-        showMessage('info', '已从本机保存的数据恢复，共 ' + state.words.length + ' 个单词');
-      }
+      showMessage('info', '已从本机保存的数据恢复，共 ' + state.words.length + ' 个单词');
       return;
     }
 
@@ -496,6 +554,7 @@
   // 暴露只读调试句柄，方便在浏览器控制台核对状态
   global.__wordApp = {
     getWords: function () { return state.words.slice(); },
+    hasDataError: function () { return !!state.dataError; },
     clearMessage: clearMessage
   };
 })(window);

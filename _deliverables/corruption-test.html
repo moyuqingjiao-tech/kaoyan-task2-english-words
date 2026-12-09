@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>localStorage 损坏数据测试辅助页</title>
+<style>
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; margin:24px; line-height:1.7; }
+  h1 { font-size:20px; }
+  button { display:block; margin:8px 0; padding:8px 14px; font-size:14px; cursor:pointer; }
+  code, pre { background:#f3f4f6; padding:8px; border-radius:6px; white-space:pre-wrap; word-break:break-all; }
+  .case { padding:12px; margin:12px 0; border:1px solid #e5e7eb; border-radius:8px; }
+</style>
+</head>
+<body>
+<h1>localStorage 损坏数据测试辅助页</h1>
+<p>本页与单词管理系统同源（同一域名端口），可直接读写其 localStorage，等价于在浏览器开发者工具中手动修改。所有按钮都只操作 <code>englishLearningTest.words.v1</code> 这一个键。</p>
+
+<div class="case">
+  <h3>当前原始值</h3>
+  <pre id="raw">(未读取)</pre>
+  <button id="btn-read">刷新显示原始值</button>
+</div>
+
+<div class="case">
+  <h3>用例 A：写入非法 JSON <code>{broken</code></h3>
+  <button id="btn-a">写入并跳转主页面</button>
+</div>
+
+<div class="case">
+  <h3>用例 B：写入结构合法但字段不全的数据</h3>
+  <button id="btn-b">写入并跳转主页面</button>
+</div>
+
+<div class="case">
+  <h3>恢复：写入合法 5 词备份</h3>
+  <button id="btn-c">写入合法备份并跳转主页面</button>
+</div>
+
+<script>
+var KEY = 'englishLearningTest.words.v1';
+var BACKUP = '{"words":[{"word":"apple","meaning":"苹果","partOfSpeech":"n.","example":"I eat an apple every day."},{"word":"book","meaning":"书；书籍","partOfSpeech":"n.","example":"She is reading a book."},{"word":"school","meaning":"学校","partOfSpeech":"n.","example":"The children go to school by bus."},{"word":"water","meaning":"水","partOfSpeech":"n.","example":"Please drink a glass of water."},{"word":"beautiful","meaning":"美丽的；漂亮的","partOfSpeech":"adj.","example":"The flowers are beautiful."}]}';
+
+function showRaw() {
+  document.getElementById('raw').textContent = localStorage.getItem(KEY) === null ? '(null：从未保存过)' : localStorage.getItem(KEY);
+}
+function go() { location.href = '/frontend/index.html'; }
+
+document.getElementById('btn-read').onclick = showRaw;
+
+document.getElementById('btn-a').onclick = function () {
+  localStorage.setItem(KEY, '{broken');
+  showRaw();
+  setTimeout(go, 400);
+};
+
+document.getElementById('btn-b').onclick = function () {
+  // 结构合法（{words:[...]}），但字段不全：缺 meaning / example，且有一条重复
+  localStorage.setItem(KEY, JSON.stringify({
+    words: [
+      { word: 'cat', partOfSpeech: 'n.' },
+      { word: 'Cat', meaning: '猫', partOfSpeech: 'n.', example: 'A cat.' }
+    ]
+  }));
+  showRaw();
+  setTimeout(go, 400);
+};
+
+document.getElementById('btn-c').onclick = function () {
+  localStorage.setItem(KEY, BACKUP);
+  showRaw();
+  setTimeout(go, 400);
+};
+
+showRaw();
+</script>
+</body>
+</html>
