@@ -1,0 +1,35 @@
+{
+  "words": [
+    {
+      "word": "apple",
+      "meaning": "苹果",
+      "partOfSpeech": "n.",
+      "example": "I eat an apple every day."
+    },
+    {
+      "word": "book",
+      "meaning": "书；书籍",
+      "partOfSpeech": "n.",
+      "example": "She is reading a book."
+    },
+    {
+      "word": "school",
+      "meaning": "学校",
+    
+      "partOfSpeech": "n.",
+      "example": "The children go to school by bus."
+    },
+    {
+      "word": "water",
+      "meaning": "水",
+      "partOfSpeech": "n.",
+      "example": "Please drink a glass of water."
+    },
+    {
+      "word": "beautiful",
+      "meaning": "美丽的；漂亮的",
+      "partOfSpeech": "adj.",
+      "example": "The flowers are beautiful."
+    }
+  ]
+}
