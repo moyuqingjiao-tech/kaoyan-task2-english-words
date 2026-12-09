@@ -1,5 +1,5 @@
 """单词 API 路由。"""
-from fastapi import APIRouter, Query, Response, status
+from fastapi import APIRouter, Query, Request, Response, status
 
 from .. import crud
 from ..schemas import WordCreate, WordUpdate
@@ -8,8 +8,13 @@ router = APIRouter(prefix="/api", tags=["words"])
 
 
 @router.get("/health")
-def health():
-    return {"status": "ok", "message": "服务运行正常"}
+def health(request: Request):
+    ready = bool(getattr(request.app.state, "db_ready", False))
+    return {
+        "status": "ok" if ready else "degraded",
+        "database": "ready" if ready else "unavailable",
+        "message": "服务与数据库均正常" if ready else "服务存活，但数据库初始化失败",
+    }
 
 
 @router.get("/words")

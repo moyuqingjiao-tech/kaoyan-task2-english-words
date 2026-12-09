@@ -13,7 +13,7 @@
 task3-backend/
 ├── backend/
 │   ├── config.py            # 数据库/前端路径集中配置
-│   ├── database.py          # 连接、建表、首次导入初始词
+│   ├── database.py          # 连接、建表、初始化标记与首次导入
 │   ├── models.py            # 数据库行模型
 │   ├── schemas.py           # Pydantic 请求/响应校验
 │   ├── crud.py              # 参数化 SQL 增删改查
@@ -46,8 +46,9 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 路径只在 `backend/config.py` 的 `get_db_path()` 中读取，默认 `task3-backend/data/words.db`。测试通过环境变量 `ELT_TASK3_DB_PATH` 指向临时文件，绝不污染正式库。
 
 - 表 `words`：`id` 自增主键，`word`/`meaning`/`part_of_speech`/`example` 均非空，`created_at`/`updated_at` 时间戳。
+- 表 `app_meta`：初始化状态标记 `initial_words_imported`，用于区分「首次建库」与「用户主动删空后重启」。
 - 唯一索引 `idx_words_word_lower ON words(lower(word))`：数据库层面拦截大小写不同的重复英文单词。
-- 服务启动只建表；表为空时才导入 `data/initial_words.json`；**不删除、不重建已有数据库**。
+- 初始化规则：标记缺失时，全新空库导入 `data/initial_words.json`；旧库已有数据则只补标记、不动数据；标记已存在则**绝不重新导入**（用户删空的词库重启后仍为空）。**不删除、不重建已有数据库**。
 
 ## API 接口清单
 
@@ -70,7 +71,7 @@ cd task3-backend
 python -m pytest -q
 ```
 
-18 项真实运行结果见 `tests/pytest-result.txt`，逐项说明见 `test-report.md`。
+23 项真实运行结果见 `tests/pytest-result.txt`，逐项说明见 `test-report.md`。
 
 ## 范围限制
 

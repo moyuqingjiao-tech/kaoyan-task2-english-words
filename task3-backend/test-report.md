@@ -8,7 +8,7 @@
 
 ---
 
-## 一、自动化测试（已真实运行并通过：18/18）
+## 一、自动化测试（已真实运行并通过：23/23）
 
 命令：`python -m pytest -q`，实际输出保存在 `tests/pytest-result.txt`。测试使用 `tmp_path` 下的独立 SQLite 文件，通过 `ELT_TASK3_DB_PATH` 注入，正式库 `data/words.db` 未被测试污染。
 
@@ -32,6 +32,11 @@
 | 16 | 搜索英文和中文均正确 | PASS，`q=APPLE` 与 `q=苹果` 均命中 1 条 |
 | 17 | 新数据库连接仍能读取写入数据 | PASS，直接 sqlite3 查询到 apple |
 | 18 | 关闭并重新启动服务后数据保留 | PASS，两个 TestClient 依次启动，apple 仍在 |
+| 19 | 全新数据库首次启动自动导入初始词，并写入初始化标记 | PASS，5 条且 `app_meta.initial_words_imported = 1` |
+| 20 | 新增单词后关闭再用同一库启动，数据保持 | PASS，重启后 apple 仍存在，总数不变 |
+| 21 | 删除全部单词后重启，仍为零条（不重新导入） | PASS，第二个 TestClient 读到的仍是 0 条 |
+| 22 | 空库手动新增 orange 后重启，只保留 orange | PASS，1 条，word=orange |
+| 23 | 旧版数据库（无 `app_meta`）升级，原有记录完整保留 | PASS，legacyword 保留，仅补标记，未混入初始词 |
 
 **已编写但未执行：无。测试失败：无。**
 
@@ -41,9 +46,10 @@
 
 用 Python `sqlite3` 直接打开 `task3-backend/data/words.db` 实测：
 
-- 表：`words`、`sqlite_sequence`
+- 表：`words`、`app_meta`、`sqlite_sequence`
 - 唯一索引：`CREATE UNIQUE INDEX idx_words_word_lower ON words(lower(word))`
 - 列：`id, word, meaning, part_of_speech, example, created_at, updated_at`
+- `app_meta` 记录初始化状态：`initial_words_imported = 1`
 - 当前 5 条记录：`cat / dog / sky / tree / happy`，删除测试中的 `orange` 不在库内
 
 这证明：数据库文件真实存在、唯一性约束在数据库层、增删改查确实落库，而不是浏览器内存或硬编码。
@@ -67,7 +73,20 @@
 | I | 停止后端服务后操作前端 | 页面不崩溃，显示红色提示「加载数据失败：无法连接后端服务，请确认服务已启动（Failed to fetch）」 | `I-后端停止-前端显示连接失败.png` |
 | J | 重新启动后端服务 | 页面恢复，数量 5，原有数据无丢失 | `J-重启后端后数据保持.png` |
 
+### 补充复验：空库重启专项 A–E（真实浏览器，5 张截图）
+
+审查指出「删空词库后重启会重新导入初始词」的边界缺陷，修复后逐项重测。全部为真实 Chrome 操作，正式库在测试前后均恢复为干净的 5 条初始词。
+
+| 测试 | 步骤 | 实际结果 | 截图 |
+|---|---|---|---|
+| K-A | 删除 `data/words.db`（含 `app_meta`）后启动后端，打开页面 | 自动导入 5 条初始词，页面显示「当前单词：5 个」，无错误提示；`/api/health` 返回 status=ok、database=ready | `K-A-全新库首次启动-自动导入五词.png` |
+| L-B | 界面新增 orange，随后停服再启动 | 新增时 5→6 且提示写入数据库；重启后页面仍是 6 个，orange 完整保留 | `L-B-新增orange成功-共6词.png`、`M-B-重启后六词完整保持.png` |
+| N-C | 界面逐个删空全部 6 个词（每次确认弹窗），随后重启 | 删空后显示 0 个；重启后仍为 0 个，**未重新导入初始词**，库里 `app_meta` 标记仍在 | `N-C1-界面删除到零个词.png`、`O-C2-删空后重启仍为零个-未重新导入.png` |
+| P-D | 空库界面新增 orange，随后重启 | 新增后 1 个；重启后仍只有 orange 1 个，未混入 5 条初始词 | `P-D1-空库新增orange成功.png`、`Q-D2-重启后仅orange-未混入初始词.png` |
+| R-E | 构造无 `app_meta` 的旧版库（含 1 条 legacyword），用独立库与 8002 端口启动 | 页面显示 1 个 legacyword；`app_meta` 被补上标记，旧记录完整保留、未重复导入 | `R-E-旧库升级-遗留记录保留并补标记.png` |
+
 ---
+
 
 ## 四、异常处理核对
 
@@ -89,6 +108,7 @@
 |---|---|---|---|
 | `TestClient(app)` 不运行 lifespan，首次 API 调用报 `no such table: words` | 测试脚手架 | 测试中改用 `with TestClient(app)` 显式进入生命周期 | pytest 18/18 通过 |
 | 新增/删除成功后 `loadWords()` 清空了成功提示，用户看不到结果 | 浏览器实测前自查 | `loadWords(quiet)` 参数 + 返回成功标志，操作后再显示成功提示 | 浏览器 B / F 截图均显示成功提示 |
+| **删空词库后重启会重新导入 5 条初始词**（用户已删的数据被静默恢复） | 审查反馈 | 新增 `app_meta` 表存 `initial_words_imported` 标记，与初始词同事务提交；`init_db()` 只在标记缺失时判断「旧库有数据→仅补标记 / 全新空库→导入」；已初始化库即使为空也绝不重导入；`/api/health` 改为反映数据库就绪状态 | pytest 19–23 全通过；浏览器 K-A/L-B/N-C/P-D/R-E 五项实测全通过 |
 
 **这些问题均在交付前修复，未带入最终版本。**
 
@@ -107,10 +127,11 @@
 
 ## 七、结论
 
-- 后端独立启动成功，`/api/health`、`/docs` 与全部 6 类接口真实可用。
+- 后端独立启动成功，`/api/health`、`/docs` 与全部 6 类接口真实可用；health 现同时反映数据库是否就绪。
 - SQLite 数据库真实落盘，唯一索引在数据库层拦截忽略大小写的重复单词。
 - 前端所有数据操作经 HTTP API，刷新与后端重启后数据保持。
-- 18 项 pytest 与 10 项真实浏览器测试全部实际运行并通过，截图齐全。
+- **初始化语义已严格区分三态**：全新库（无标记）→ 导入初始词；已初始化库即使为空 → 保持为零；旧库升级 → 只补标记、不动数据。
+- 23 项 pytest 与 15 项真实浏览器测试（A–J + K/L/M/N/O/P/Q/R）全部实际运行并通过，截图齐全。
 - 第二关原有源码、数据、文档未修改。
 
 第三关提交版本等待 GPT 独立审查。
