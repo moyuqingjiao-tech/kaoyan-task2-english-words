@@ -1,0 +1,218 @@
+{
+  "run_at": "2026-12-10T06:58:27+08:00",
+  "service": "http://127.0.0.1:8003",
+  "generated_against_profile_version": 1,
+  "topics": [
+    {
+      "topic": "My School",
+      "requested_at": "2026-12-10T06:58:28+08:00",
+      "http_status": 200,
+      "attempts": 1,
+      "result": {
+        "status": "passed",
+        "passed": true,
+        "title": "My Book",
+        "content": "My school is big. I have a book. I like my school. We play ball. The tree is big.",
+        "sentences": [
+          "My school is big.",
+          "I have a book.",
+          "I like my school.",
+          "We play ball.",
+          "The tree is big."
+        ],
+        "model": "openai",
+        "real_model": true,
+        "repair_attempts": 0,
+        "repaired": false,
+        "message": "内容通过知识边界检查",
+        "vocabulary": {
+          "passed": true,
+          "checked_words": 20,
+          "out_of_scope": [],
+          "manual_review": []
+        },
+        "grammar": {
+          "status": "passed",
+          "issues": [],
+          "manual_review_count": 0
+        }
+      }
+    },
+    {
+      "topic": "My Family",
+      "requested_at": "2026-12-10T06:58:46+08:00",
+      "http_status": 200,
+      "attempts": 1,
+      "result": {
+        "status": "passed",
+        "passed": true,
+        "title": "My Family",
+        "content": "I am happy. We are happy. I like you. We play ball. We see a big tree.",
+        "sentences": [
+          "I am happy.",
+          "We are happy.",
+          "I like you.",
+          "We play ball.",
+          "We see a big tree."
+        ],
+        "model": "openai",
+        "real_model": true,
+        "repair_attempts": 1,
+        "repaired": true,
+        "message": "内容通过知识边界检查",
+        "vocabulary": {
+          "passed": true,
+          "checked_words": 17,
+          "out_of_scope": [],
+          "manual_review": []
+        },
+        "grammar": {
+          "status": "passed",
+          "issues": [],
+          "manual_review_count": 0
+        }
+      }
+    },
+    {
+      "topic": "My Favorite Animal",
+      "requested_at": "2026-12-10T07:00:16+08:00",
+      "http_status": 200,
+      "attempts": 1,
+      "result": {
+        "status": "passed",
+        "passed": true,
+        "title": "My Cat",
+        "content": "I like the cat. It is small and good. It is red. I have a cat. The cat is happy.",
+        "sentences": [
+          "I like the cat.",
+          "It is small and good.",
+          "It is red.",
+          "I have a cat.",
+          "The cat is happy."
+        ],
+        "model": "openai",
+        "real_model": true,
+        "repair_attempts": 0,
+        "repaired": false,
+        "message": "内容通过知识边界检查",
+        "vocabulary": {
+          "passed": true,
+          "checked_words": 21,
+          "out_of_scope": [],
+          "manual_review": []
+        },
+        "grammar": {
+          "status": "passed",
+          "issues": [],
+          "manual_review_count": 0
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "超纲名词 beautiful",
+      "input": {
+        "title": "My School",
+        "content": "My school is beautiful. I like my school."
+      },
+      "http_status": 200,
+      "status": "rejected",
+      "passed": false,
+      "out_of_scope": [
+        "beautiful"
+      ],
+      "grammar_issues": [],
+      "manual_review": 0,
+      "message": "内容未通过知识边界检查：超纲单词 1 处（beautiful）"
+    },
+    {
+      "name": "超纲连词 because",
+      "input": {
+        "title": "My School",
+        "content": "I like my school because it is big."
+      },
+      "http_status": 200,
+      "status": "rejected",
+      "passed": false,
+      "out_of_scope": [
+        "because"
+      ],
+      "grammar_issues": [
+        "状语从句/宾语从句"
+      ],
+      "manual_review": 0,
+      "message": "内容未通过知识边界检查：超纲单词 1 处（because）；越界语法 1 处（状语从句/宾语从句）"
+    },
+    {
+      "name": "越界时态 一般过去时",
+      "input": {
+        "title": "My Day",
+        "content": "I went to school. I saw my cat."
+      },
+      "http_status": 200,
+      "status": "rejected",
+      "passed": false,
+      "out_of_scope": [
+        "Day",
+        "to"
+      ],
+      "grammar_issues": [
+        "一般过去时",
+        "一般过去时"
+      ],
+      "manual_review": 0,
+      "message": "内容未通过知识边界检查：超纲单词 2 处（Day、to）；越界语法 2 处（一般过去时）"
+    },
+    {
+      "name": "越界时态 现在进行时",
+      "input": {
+        "title": "My Cat",
+        "content": "The cat is sleeping. The dog is running."
+      },
+      "http_status": 200,
+      "status": "rejected",
+      "passed": false,
+      "out_of_scope": [
+        "sleeping"
+      ],
+      "grammar_issues": [
+        "现在进行时",
+        "现在进行时"
+      ],
+      "manual_review": 0,
+      "message": "内容未通过知识边界检查：超纲单词 1 处（sleeping）；越界语法 2 处（现在进行时）"
+    },
+    {
+      "name": "规则无法判断 长句人工复核",
+      "input": {
+        "title": "My School",
+        "content": "I like my school and I like my cat and I like my tree and I am happy and we play ball."
+      },
+      "http_status": 200,
+      "status": "manual_review",
+      "passed": false,
+      "out_of_scope": [],
+      "grammar_issues": [],
+      "manual_review": 1,
+      "message": "内容未通过知识边界检查：1 处语法需人工复核"
+    },
+    {
+      "name": "专名无法确认 人工复核不伪装通过",
+      "input": {
+        "title": "My School",
+        "content": "I like my school. I play with Tom. We are happy."
+      },
+      "http_status": 200,
+      "status": "rejected",
+      "passed": false,
+      "out_of_scope": [
+        "with"
+      ],
+      "grammar_issues": [],
+      "manual_review": 1,
+      "message": "内容未通过知识边界检查：超纲单词 1 处（with）"
+    }
+  ],
+  "cases_rerun_at": "2026-12-10T07:02:35+08:00"
+}

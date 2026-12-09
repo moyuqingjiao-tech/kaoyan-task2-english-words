@@ -1,0 +1,13 @@
+# 真实密钥文件，绝不提交
+.env
+.env.local
+*.key
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地运行产物
+data/profile.runtime.json
+logs/

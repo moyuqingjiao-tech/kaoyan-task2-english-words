@@ -1,0 +1,17 @@
+{
+  "profile": {
+    "student_id": "test-child-001",
+    "known_vocabulary": [
+      "I", "you", "he", "she", "it", "we", "they",
+      "like", "have", "has", "play", "run", "see", "go",
+      "apple", "book", "school", "ball", "cat", "dog", "tree", "sky",
+      "red", "big", "small", "happy", "good", "my", "the", "a", "and", "is", "am", "are"
+    ],
+    "grammar_whitelist": [
+      { "name": "一般现在时", "rule": "可以使用一般现在时表达日常行为" },
+      { "name": "第三人称单数", "rule": "可以使用 he/she/it + 动词第三人称单数形式" },
+      { "name": "be 动词", "rule": "可以使用 am/is/are 作系动词" }
+    ]
+  },
+  "profile_version": 1
+}

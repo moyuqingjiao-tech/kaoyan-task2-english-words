@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>英语伴学 · AI 教学引擎（第四关）</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>英语伴学 · AI 教学引擎</h1>
+    <p class="sub">孩子掌握什么，模型就只能写到什么范围；超纲由程序独立判定</p>
+    <p id="health" class="health">正在检查服务状态…</p>
+  </header>
+
+  <section class="card">
+    <h2>孩子知识档案 <span id="profile-version" class="tag"></span></h2>
+    <div class="row">
+      <div class="col">
+        <h3>已掌握词汇（<span id="word-count">0</span> 个）</h3>
+        <div id="word-list" class="chips"></div>
+      </div>
+      <div class="col">
+        <h3>已允许语法（<span id="rule-count">0</span> 条）</h3>
+        <ul id="rule-list" class="rules"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>生成英语短文</h2>
+    <form id="gen-form" class="form">
+      <label>主题<input id="topic" type="text" maxlength="60" value="My School" required /></label>
+      <label>句数<input id="target-length" type="number" min="1" max="30" value="5" required /></label>
+      <label>允许新词数<input id="new-word-count" type="number" min="0" max="5" value="0" required /></label>
+      <button type="submit" id="gen-btn">生成并校验</button>
+    </form>
+    <p id="gen-message" class="message" hidden></p>
+    <div id="gen-result" hidden>
+      <h3 id="result-title"></h3>
+      <p id="result-content" class="content"></p>
+      <div class="meta">
+        <span>模型：<b id="result-model"></b></span>
+        <span>修复次数：<b id="result-repairs"></b></span>
+        <span>来源：<b id="result-real"></b></span>
+      </div>
+      <div id="checks"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>检查一篇已有文章</h2>
+    <form id="val-form" class="form">
+      <label>标题<input id="val-title" type="text" maxlength="120" value="A Happy Day" /></label>
+      <label>正文<textarea id="val-content" rows="3" maxlength="3000" required>A cat is sleeping. The cat is happy.</textarea></label>
+      <button type="submit" id="val-btn">独立检查</button>
+    </form>
+    <p id="val-message" class="message" hidden></p>
+    <div id="val-checks"></div>
+  </section>
+
+  <section class="card">
+    <h2>档案导入 / 导出</h2>
+    <div class="row">
+      <button type="button" id="export-btn">导出档案 JSON</button>
+      <button type="button" id="import-btn">导入档案 JSON</button>
+    </div>
+    <textarea id="import-box" rows="4" placeholder="把导出的 JSON 粘贴到这里后点击导入"></textarea>
+    <p id="io-message" class="message" hidden></p>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
