@@ -60,6 +60,99 @@ NOT_PAST = {"red", "bed", "need", "feed", "seed", "hundred", "kindred", "shed", 
 MAX_RELIABLE_TOKENS = 18
 MIN_TOKENS_FOR_VERB_CHECK = 2
 
+# ---------------------------------------------------------------------------
+# 有限范围的谓语动词词表
+#
+# 为什么需要它：如果"句子里出现任何一个不是 be/have/情态动词的词"就算一般现在时，
+# 那么 "The red ball." / "A big cat." 这种没有谓语的残句也会被判成一般现在时并通过。
+# 所以这里显式列出"我们认得的动词"，认不出的词一律不算动词证据，交人工复核。
+# 这是有意做成有限词表：宁可多交人工复核，也不猜。
+# ---------------------------------------------------------------------------
+_VERB_FORMS: dict[str, set[str]] = {
+    "like": {"likes", "liked", "liking"},
+    "love": {"loves", "loved", "loving"},
+    "play": {"plays", "played", "playing"},
+    "run": {"runs", "ran", "running"},
+    "see": {"sees", "saw", "seen", "seeing"},
+    "go": {"goes", "went", "gone", "going"},
+    "come": {"comes", "came", "coming"},
+    "eat": {"eats", "ate", "eaten", "eating"},
+    "drink": {"drinks", "drank", "drunk", "drinking"},
+    "read": {"reads", "reading"},
+    "write": {"writes", "wrote", "written", "writing"},
+    "sing": {"sings", "sang", "sung", "singing"},
+    "draw": {"draws", "drew", "drawn", "drawing"},
+    "swim": {"swims", "swam", "swum", "swimming"},
+    "jump": {"jumps", "jumped", "jumping"},
+    "walk": {"walks", "walked", "walking"},
+    "talk": {"talks", "talked", "talking"},
+    "look": {"looks", "looked", "looking"},
+    "help": {"helps", "helped", "helping"},
+    "want": {"wants", "wanted", "wanting"},
+    "need": {"needs", "needed", "needing"},
+    "live": {"lives", "lived", "living"},
+    "sleep": {"sleeps", "slept", "sleeping"},
+    "sit": {"sits", "sat", "sitting"},
+    "stand": {"stands", "stood", "standing"},
+    "get": {"gets", "got", "gotten", "getting"},
+    "make": {"makes", "made", "making"},
+    "take": {"takes", "took", "taken", "taking"},
+    "give": {"gives", "gave", "given", "giving"},
+    "find": {"finds", "found", "finding"},
+    "think": {"thinks", "thought", "thinking"},
+    "know": {"knows", "knew", "known", "knowing"},
+    "say": {"says", "said", "saying"},
+    "tell": {"tells", "told", "telling"},
+    "ask": {"asks", "asked", "asking"},
+    "answer": {"answers", "answered", "answering"},
+    "open": {"opens", "opened", "opening"},
+    "close": {"closes", "closed", "closing"},
+    "clean": {"cleans", "cleaned", "cleaning"},
+    "cook": {"cooks", "cooked", "cooking"},
+    "wash": {"washes", "washed", "washing"},
+    "watch": {"watches", "watched", "watching"},
+    "listen": {"listens", "listened", "listening"},
+    "learn": {"learns", "learned", "learning"},
+    "study": {"studies", "studied", "studying"},
+    "buy": {"buys", "bought", "buying"},
+    "put": {"puts", "putting"},
+    "stop": {"stops", "stopped", "stopping"},
+    "start": {"starts", "started", "starting"},
+    "try": {"tries", "tried", "trying"},
+    "use": {"uses", "used", "using"},
+    "call": {"calls", "called", "calling"},
+    "feel": {"feels", "felt", "feeling"},
+    "fly": {"flies", "flew", "flown", "flying"},
+    "rain": {"rains", "rained", "raining"},
+    "snow": {"snows", "snowed", "snowing"},
+    "smile": {"smiles", "smiled", "smiling"},
+    "cry": {"cries", "cried", "crying"},
+    "laugh": {"laughs", "laughed", "laughing"},
+    "send": {"sends", "sent", "sending"},
+    "meet": {"meets", "met", "meeting"},
+    "wait": {"waits", "waited", "waiting"},
+    "carry": {"carries", "carried", "carrying"},
+    "fall": {"falls", "fell", "fallen", "falling"},
+    "hear": {"hears", "heard", "hearing"},
+    "begin": {"begins", "began", "begun", "beginning"},
+    "keep": {"keeps", "kept", "keeping"},
+    "hold": {"holds", "held", "holding"},
+    "count": {"counts", "counted", "counting"},
+    "spell": {"spells", "spelled", "spelling"},
+    "spend": {"spends", "spent", "spending"},
+}
+
+# 所有可识别动词形式（含原形、三单、过去式、过去分词、-ing）
+VERB_FORMS: set[str] = set(_VERB_FORMS) | {f for forms in _VERB_FORMS.values() for f in forms}
+# 只用一般现在时的形式：原形 + 三单（排除 -ing / -ed / 不规则过去式）
+VERB_PRESENT_FORMS: set[str] = {
+    form
+    for form in VERB_FORMS
+    if not form.endswith("ing")
+    and not (form.endswith("ed") and form not in NOT_PAST)
+    and form not in PAST_IRREGULAR
+}
+
 
 def _tokens(sentence: str) -> list[tuple[str, str]]:
     """返回 (原文, 归一化) 列表。"""
@@ -68,6 +161,16 @@ def _tokens(sentence: str) -> list[tuple[str, str]]:
         raw = match.group(0)
         out.append((raw, raw.replace("\u2019", "'").lower()))
     return out
+
+
+def predicate_verbs(words: list[str]) -> set[str]:
+    """返回句子里"认得出来的谓语动词"。认不出来就返回空集。"""
+    found: set[str] = set()
+    for word in words:
+        if word in BE_FORMS or word in HAVE_FORMS or word in MODALS or word in VERB_FORMS:
+            found.add(word)
+    return found
+
 
 
 def whitelisted_features(grammar_names: set[str]) -> set[str]:
@@ -129,9 +232,15 @@ def _detect(sentence: str) -> tuple[set[str], list[str]]:
             elif nxt in {"is", "has", "does"}:
                 features.add("third_person")
 
-    # 一般现在时：出现非上述时态的实义动词
-    if not (features & {"past", "future", "perfect", "continuous"}):
-        if any(w for _, w in pairs if w not in BE_FORMS | HAVE_FORMS | MODALS | {"not", "no"}):
+    # 句子里必须认得出谓语动词，否则一律人工复核（不能把残句当合格）
+    predicates = predicate_verbs(words)
+    if not predicates:
+        notes.append("未检出可识别的谓语动词（可能是不完整的短语），无法确认句子结构")
+
+    # 一般现在时：必须命中词表里的动词原形或三单形式，且没有其他时态/情态标记
+    present_evidence = VERB_PRESENT_FORMS | {"have", "has"}
+    if not (features & {"past", "future", "perfect", "continuous", "modal"}):
+        if any(w in present_evidence for w in words):
             features.add("present_simple")
 
     if len(words) > MAX_RELIABLE_TOKENS:
@@ -190,10 +299,11 @@ def describe_capability() -> dict:
             "句子超过 18 个词",
             "句子少于 2 个词",
             "含分号或冒号等复杂标点",
-            "未检出任何可识别动词",
+            "未检出任何可识别的谓语动词",
         ],
         "limits": [
             "不是完整英语语法分析器，无法覆盖所有语法现象",
+            "谓语动词靠有限词表识别（约 70 个高频动词），表外动词不算动词证据",
             "不判断时态一致性、主谓一致以外的细节",
             "规则判不了的结构一律标记人工复核，绝不当作通过",
         ],

@@ -1,7 +1,9 @@
-"""D 组：语法边界测试 22-25。"""
+"""D 组：语法边界测试 22-25。
+G 组：无谓语动词短语的误判修复（37-46），对应 GPT 第四关复验意见。
+"""
 from __future__ import annotations
 
-from app.grammar import check_grammar
+from app.grammar import check_grammar, predicate_verbs, _detect
 
 BASE_RULES = {"一般现在时", "第三人称单数", "be 动词"}
 
@@ -60,3 +62,89 @@ def test_25_model_grammar_claim_not_trusted():
     )
     assert status == "rejected"
     assert any(i.rule == "现在进行时" for i in grammar.issues)
+
+
+# ---------------------------------------------------------------------------
+# 37-46：没有谓语动词的短语不能被判成一般现在时（GPT 第四关复验意见）
+# 规则位置：grammar.py 的 predicate_verbs() 与 present_evidence 判定
+# ---------------------------------------------------------------------------
+
+def test_37_red_ball_manual_review():
+    """A. The red ball. 没有谓语动词 → manual_review，不得 passed。"""
+    report = check_grammar(["The red ball."], BASE_RULES)
+    assert report.status == "manual_review"
+    assert report.passed is False
+    assert "一般现在时" not in [i.rule for i in report.issues]
+
+
+def test_38_big_cat_manual_review():
+    """B. A big cat. 没有谓语动词 → manual_review。"""
+    report = check_grammar(["A big cat."], BASE_RULES)
+    assert report.status == "manual_review"
+    assert report.passed is False
+
+
+def test_39_happy_family_manual_review():
+    """C. My happy family. 没有谓语动词 → manual_review。"""
+    report = check_grammar(["My happy family."], BASE_RULES)
+    assert report.status == "manual_review"
+    assert report.passed is False
+
+
+def test_40_be_verb_sentence_passes():
+    """D. The ball is red. 命中 be 动词白名单 → passed。"""
+    features, notes = _detect("The ball is red.")
+    assert "be_verb" in features
+    assert notes == []
+    report = check_grammar(["The ball is red."], BASE_RULES)
+    assert report.status == "passed"
+
+
+def test_41_present_simple_recognised():
+    """E. I like apples. 命中一般现在时白名单 → passed，且确实检出一般现在时。"""
+    features, _ = _detect("I like apples.")
+    assert "present_simple" in features
+    assert check_grammar(["I like apples."], BASE_RULES).status == "passed"
+
+
+def test_42_third_person_singular_recognised():
+    """F. He likes apples. → 一般现在时 + 第三人称单数都命中。"""
+    features, _ = _detect("He likes apples.")
+    assert {"present_simple", "third_person"} <= features
+    assert check_grammar(["He likes apples."], BASE_RULES).status == "passed"
+
+
+def test_43_past_still_detected_not_present():
+    """G. I went to school. → 仍然识别一般过去时，且不得再被判成一般现在时。"""
+    features, _ = _detect("I went to school.")
+    assert "past" in features
+    assert "present_simple" not in features
+    assert check_grammar(["I went to school."], BASE_RULES).status == "rejected"
+
+
+def test_44_continuous_still_detected():
+    """H. The cat is sleeping. → 仍然识别现在进行时。"""
+    features, _ = _detect("The cat is sleeping.")
+    assert "continuous" in features
+    assert check_grammar(["The cat is sleeping."], BASE_RULES).status == "rejected"
+
+
+def test_45_modal_still_detected():
+    """I. I can play. → 仍然识别情态动词结构，且不额外误判一般现在时。"""
+    features, _ = _detect("I can play.")
+    assert "modal" in features
+    assert "present_simple" not in features
+    rules = [i.rule for i in check_grammar(["I can play."], BASE_RULES).issues]
+    assert "情态动词" in rules
+
+
+def test_46_unknown_verb_goes_to_manual_review():
+    """J. 认不出谓语动词的句子必须 manual_review；认得出才允许继续判断。"""
+    # 词表里没有的"动词"不当证据
+    assert predicate_verbs(["the", "zorp", "ball"]) == set()
+    report = check_grammar(["The zorp ball."], BASE_RULES)
+    assert report.status == "manual_review"
+    assert report.passed is False
+    # 认得出的才放行判断
+    assert predicate_verbs(["i", "like", "it"]) == {"like"}
+    assert check_grammar(["I like it."], BASE_RULES).status == "passed"
