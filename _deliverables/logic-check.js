@@ -112,6 +112,25 @@ check('结构不合法的本地数据被识别为 corrupted=true', S.load().corr
 store.set(S.STORAGE_KEY, '[]');
 check('裸数组结构合法（非损坏）', S.load().corrupted === false && S.load().records.length === 0);
 
+/* ---------- app.js 初始化三态判断（回归断言） ---------- */
+const appSrc = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const guard = appSrc.match(/if \((stored\.corrupted[^\n]*)\) \{/);
+if (!guard) {
+  check('能读取 app.js 初始化损坏判断条件', false);
+} else {
+  const expr = guard[1];
+  const decide = (stored) => vm.runInNewContext('(' + expr + ')', { stored, Array });
+  check('未保存过（initialized=false, records=null）不进入损坏状态',
+    decide({ corrupted: false, initialized: false, records: null }) === false);
+  check('已保存合法数据（含空数组）不进入损坏状态',
+    decide({ corrupted: false, initialized: true, records: [] }) === false &&
+    decide({ corrupted: false, initialized: true, records: five }) === false);
+  check('corrupted=true 仍进入损坏状态（保护能力未删除）',
+    decide({ corrupted: true, initialized: true, records: null }) === true);
+  check('已保存却拿不到数组仍进入损坏状态（防御性保留）',
+    decide({ corrupted: false, initialized: true, records: null }) === true);
+}
+
 /* ---------- io ---------- */
 check('serialize 输出可读 JSON 且含完整字段', (() => {
   const text = I.serialize(five);

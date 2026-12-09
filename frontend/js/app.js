@@ -452,7 +452,11 @@
       return;
     }
 
-    if (stored.corrupted || stored.records === null) {
+    // 严格区分三种情况：
+    // 1. 从未保存过（initialized=false，records 本来就是 null）→ 走下方首次导入
+    // 2. 已保存且合法（initialized=true，records 是数组，含空数组）→ 走下方恢复
+    // 3. corrupted=true，或「声称已保存却拿不到数组」→ 错误状态，绝不覆盖原始数据
+    if (stored.corrupted || (stored.initialized && !Array.isArray(stored.records))) {
       // 数据损坏（或任何非预期地拿不到数组）：进入错误状态。
       // 关键点：不重新导入初始词库、不写 localStorage、不清除原始数据。
       enterDataError(stored.error || '本地数据结构不正确');
