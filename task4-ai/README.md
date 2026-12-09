@@ -27,7 +27,7 @@ task4-ai/
 │   └── routers/             # health / profile / reading
 ├── frontend/                # 单页界面（生成、检查、导入导出）
 ├── data/                    # profile.initial.json（种子档案）
-├── tests/                   # 36 项自动化测试
+├── tests/                   # 56 项自动化测试
 ├── docs/                    # Prompt 设计、词汇规则、语法局限
 ├── real-model-runs/         # 真实模型测试记录
 ├── run_real_model.py        # 真实模型三主题 + 五案例脚本
@@ -97,7 +97,7 @@ Provider 已自动节流）。**密钥只放 `.env`，`.env` 在 `.gitignore` �
 
 ```bash
 cd task4-ai
-python -m pytest -q          # 36 项
+python -m pytest -q          # 56 项
 python run_real_model.py     # 真实模型三主题 + 六个边界案例
 ```
 

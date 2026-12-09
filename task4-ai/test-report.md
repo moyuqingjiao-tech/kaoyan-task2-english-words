@@ -11,7 +11,7 @@
 
 | 项目 | 结果 |
 |---|---|
-| 自动化测试 | **46 项全通过**（`tests/pytest-result.txt`：`46 passed, 1 warning in 2.23s`） |
+| 自动化测试 | **56 项全通过**（`tests/pytest-result.txt`：`56 passed, 1 warning in 2.71s`） |
 | 真实大模型三主题 | **3/3 通过边界校验**（My School 修复 0 次、My Family 修复 1 次、My Favorite Animal 修复 0 次） |
 | 典型超纲/边界案例 | **6/6 按预期处理**（5 项 `rejected`、1 项 `manual_review`，无一例被伪装成通过） |
 | 浏览器实测 | **7 项（A–G）全部完成并留存截图**（G 为复验新增） |
@@ -34,11 +34,11 @@
 | L6 | **真实模型端到端** | 3 主题 + 6 案例 | **是** | 真实模型生成的内容确实能被这套规则判定 |
 | L7 | 浏览器实测 | 7 项 | 部分（C、D 走真实模型） | 家长真实操作路径可用，错误提示清晰 |
 
-> L1–L5 共 36 项由 `pytest` 一次跑完；L2 另加 10 项（37–46）复验缺陷修复，合计 46 项；L6、L7 是人工/脚本实测，记录在 `real-model-runs/` 与 `screenshots/`。
+> L1–L5 共 36 项由 `pytest` 一次跑完；L2 另加 20 项（37–56）两轮复验缺陷修复，合计 56 项；L6、L7 是人工/脚本实测，记录在 `real-model-runs/` 与 `screenshots/`。
 
 ---
 
-## 三、自动化测试 46 项清单
+## 三、自动化测试 56 项清单
 
 运行命令：`cd task4-ai && python -m pytest -q`
 
@@ -91,10 +91,21 @@
 | 45 | test_grammar.py | `I can play.` → 仍识别情态动词，且不额外误判一般现在时 |
 | 46 | test_grammar.py | 词表外动词不当证据（`zorp`）→ `manual_review`；认得出的动词才放行判断 |
 
+| 47 | test_grammar.py | `I like apples.` → 一般现在时，`passed` |
+| 48 | test_grammar.py | `He likes apples.` → 一般现在时 + 三单，`passed` |
+| 49 | test_grammar.py | `Gone home.` → 不是一般现在时，`manual_review` |
+| 50 | test_grammar.py | `The food eaten.` → 不是一般现在时，`manual_review` |
+| 51 | test_grammar.py | `The book written.` → 不是一般现在时，`manual_review` |
+| 52 | test_grammar.py | `I have eaten.` → 现在完成时，不附带一般现在时 |
+| 53 | test_grammar.py | `I saw a cat.` → 一般过去时，不附带一般现在时 |
+| 54 | test_grammar.py | `The cat is sleeping.` → 现在进行时 |
+| 55 | test_grammar.py | `I can play.` → 情态动词，不附带一般现在时 |
+| 56 | test_grammar.py | 结构断言：`VERB_PRESENT_FORMS == BASE_FORMS ∪ THIRD_PERSON_FORMS`；所有不规则过去分词都不在其中；词表外 `broken` 同样 `manual_review` |
+
 原始输出（`tests/pytest-result.txt`）：
 
 ```
-46 passed, 1 warning in 2.23s
+56 passed, 1 warning in 2.71s
 ```
 
 唯一 warning 是 `starlette.testclient` 对 httpx 的弃用提示，与业务无关。
@@ -192,7 +203,7 @@ GET  /api/profile                                          → version 1，词�
 cd task4-ai
 pip install -r requirements.txt
 
-# 1) 自动化测试（46 项）
+# 1) 自动化测试（56 项）
 python -m pytest -q
 
 # 2) 启动服务
@@ -262,3 +273,72 @@ if not (features & {"past", "future", "perfect", "continuous"}):
   说明这次收紧没有把已经合格的正常文本误伤。
 - 本次只改 `app/grammar.py`、`docs/grammar-limits.md`、`tests/test_grammar.py`、`tests/pytest-result.txt`
   与本报告；**未改动** Provider、词汇校验、档案存储、修复编排、前端与接口契约。
+
+---
+
+## 十、第二次复验修复：过去分词被当成「一般现在时」
+
+**触发**：第二次复验认可了「无谓语短语」的修复，但指出新加的动词词表在生成一般现在时证据时用了
+「从全部形式里排除一部分」的办法，没有完整排除不规则过去分词，`gone / seen / eaten / taken / written` 等
+可能被当成一般现在时证据，导致 `The food eaten.` 这类残句被放行。
+
+### 10.1 根因
+
+旧实现：
+
+```python
+VERB_FORMS = 原形 ∪ 三单 ∪ 过去式 ∪ 过去分词 ∪ -ing
+VERB_PRESENT_FORMS = {f for f in VERB_FORMS
+                      if not f.endswith("ing")
+                      and not (f.endswith("ed") and f not in NOT_PAST)
+                      and f not in PAST_IRREGULAR}
+```
+
+排除条件只覆盖了「-ing」「-ed」「不规则过去式」，**没覆盖不规则过去分词**——`gone`、`eaten` 都以
+辅音或 `n` 结尾，既不是 `-ing` 也不是 `-ed`，于是混进了「一般现在时证据」。
+
+### 10.2 修复：词典结构上分成五栏，不再靠排除法推导
+
+```python
+_VERB_TABLE[base] = (三单形式, 过去式, 过去分词, 现在分词)      # 约 70 个高频动词
+BASE_FORMS            = 原形
+THIRD_PERSON_FORMS    = 三单
+PAST_FORMS            = 过去式
+PARTICIPLE_FORMS      = 过去分词
+ING_FORMS             = 现在分词
+VERB_FORMS            = 五者并集（用于判断「有没有谓语」）
+VERB_PRESENT_FORMS    = BASE_FORMS | THIRD_PERSON_FORMS        # 只此两类，绝不由排除法产生
+```
+
+另外补一条结构完整性检查：**只有分词、没有 be/have 助动词、也没有任何时态特征**的句子
+（`The food eaten.` / `The book written.` / `Gone home.`）判 `manual_review`，
+理由是「只有过去分词或现在分词、缺少 be/have 助动词，句子结构不完整」。
+
+### 10.3 修复前后（实际运行输出）
+
+| 输入 | 修复前 | 修复后 |
+|---|---|---|
+| Gone home. | 可能判一般现在时 | `manual_review`（只有分词、缺助动词） |
+| The food eaten. | 可能判一般现在时 | `manual_review` |
+| The book written. | 可能判一般现在时 | `manual_review` |
+| I have eaten. | 现在完成时 + 一般现在时 | 只有现在完成时（`rejected`） |
+| I saw a cat. | 一般过去时 | 只有一般过去时（`rejected`） |
+| I like apples. | 一般现在时 | 一般现在时（`passed`） |
+| He likes apples. | 一般现在时 + 三单 | 一般现在时 + 三单（`passed`） |
+| The cat is sleeping. | 现在进行时 | 现在进行时（`rejected`） |
+| I can play. | 情态动词 + 一般现在时 | 只有情态动词（`rejected`） |
+
+### 10.4 测试与回归
+
+- 新增 test_47–test_56，逐条对应第二次复验任务书 A–J；其中 test_56 是结构断言：
+  `VERB_PRESENT_FORMS == BASE_FORMS ∪ THIRD_PERSON_FORMS`，并逐项确认 `gone/seen/eaten/taken/written/given`
+  都不在一般现在时证据里。
+- 原有 46 项全部回归通过：`56 passed, 1 warning in 2.71s`。
+- 重新执行**真实模型三主题的离线语法复核**（不重新调模型）：`My School` / `My Family` /
+  `My Favorite Animal` 仍为 `passed`、无新增人工复核项；六个历史案例的语法结论也与记录一致
+  （`because` → 从句、一般过去时、现在进行时、长句 → 人工复核）。
+- 浏览器补测 H：`Gone home.` + `The food eaten.` 提交独立检查 → 页面黄条「2 处语法需人工复核」，
+  明细写「只有过去分词或现在分词、缺少 be/have 助动词，句子结构不完整」（截图
+  `screenshots/H-分词残句-判人工复核.png`）。
+- 本次只改 `app/grammar.py`、`docs/grammar-limits.md`、`tests/test_grammar.py`、`tests/pytest-result.txt`
+  与本报告；未改 Provider、词汇校验、档案存储、修复编排、前端与接口契约。

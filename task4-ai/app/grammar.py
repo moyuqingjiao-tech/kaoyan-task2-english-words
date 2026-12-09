@@ -61,98 +61,103 @@ MAX_RELIABLE_TOKENS = 18
 MIN_TOKENS_FOR_VERB_CHECK = 2
 
 # ---------------------------------------------------------------------------
-# 有限范围的谓语动词词表
+# 有限范围的谓语动词词典
 #
 # 为什么需要它：如果"句子里出现任何一个不是 be/have/情态动词的词"就算一般现在时，
 # 那么 "The red ball." / "A big cat." 这种没有谓语的残句也会被判成一般现在时并通过。
 # 所以这里显式列出"我们认得的动词"，认不出的词一律不算动词证据，交人工复核。
-# 这是有意做成有限词表：宁可多交人工复核，也不猜。
+#
+# 结构上把五种形式分开维护，**不用"从全部形式里排除一部分"的方式反推一般现在时**：
+#   原形 / 三单 / 过去式 / 过去分词 / 现在分词
+# 这样 gone、seen、eaten、written 这类不规则过去分词不可能混进"一般现在时证据"。
 # ---------------------------------------------------------------------------
-_VERB_FORMS: dict[str, set[str]] = {
-    "like": {"likes", "liked", "liking"},
-    "love": {"loves", "loved", "loving"},
-    "play": {"plays", "played", "playing"},
-    "run": {"runs", "ran", "running"},
-    "see": {"sees", "saw", "seen", "seeing"},
-    "go": {"goes", "went", "gone", "going"},
-    "come": {"comes", "came", "coming"},
-    "eat": {"eats", "ate", "eaten", "eating"},
-    "drink": {"drinks", "drank", "drunk", "drinking"},
-    "read": {"reads", "reading"},
-    "write": {"writes", "wrote", "written", "writing"},
-    "sing": {"sings", "sang", "sung", "singing"},
-    "draw": {"draws", "drew", "drawn", "drawing"},
-    "swim": {"swims", "swam", "swum", "swimming"},
-    "jump": {"jumps", "jumped", "jumping"},
-    "walk": {"walks", "walked", "walking"},
-    "talk": {"talks", "talked", "talking"},
-    "look": {"looks", "looked", "looking"},
-    "help": {"helps", "helped", "helping"},
-    "want": {"wants", "wanted", "wanting"},
-    "need": {"needs", "needed", "needing"},
-    "live": {"lives", "lived", "living"},
-    "sleep": {"sleeps", "slept", "sleeping"},
-    "sit": {"sits", "sat", "sitting"},
-    "stand": {"stands", "stood", "standing"},
-    "get": {"gets", "got", "gotten", "getting"},
-    "make": {"makes", "made", "making"},
-    "take": {"takes", "took", "taken", "taking"},
-    "give": {"gives", "gave", "given", "giving"},
-    "find": {"finds", "found", "finding"},
-    "think": {"thinks", "thought", "thinking"},
-    "know": {"knows", "knew", "known", "knowing"},
-    "say": {"says", "said", "saying"},
-    "tell": {"tells", "told", "telling"},
-    "ask": {"asks", "asked", "asking"},
-    "answer": {"answers", "answered", "answering"},
-    "open": {"opens", "opened", "opening"},
-    "close": {"closes", "closed", "closing"},
-    "clean": {"cleans", "cleaned", "cleaning"},
-    "cook": {"cooks", "cooked", "cooking"},
-    "wash": {"washes", "washed", "washing"},
-    "watch": {"watches", "watched", "watching"},
-    "listen": {"listens", "listened", "listening"},
-    "learn": {"learns", "learned", "learning"},
-    "study": {"studies", "studied", "studying"},
-    "buy": {"buys", "bought", "buying"},
-    "put": {"puts", "putting"},
-    "stop": {"stops", "stopped", "stopping"},
-    "start": {"starts", "started", "starting"},
-    "try": {"tries", "tried", "trying"},
-    "use": {"uses", "used", "using"},
-    "call": {"calls", "called", "calling"},
-    "feel": {"feels", "felt", "feeling"},
-    "fly": {"flies", "flew", "flown", "flying"},
-    "rain": {"rains", "rained", "raining"},
-    "snow": {"snows", "snowed", "snowing"},
-    "smile": {"smiles", "smiled", "smiling"},
-    "cry": {"cries", "cried", "crying"},
-    "laugh": {"laughs", "laughed", "laughing"},
-    "send": {"sends", "sent", "sending"},
-    "meet": {"meets", "met", "meeting"},
-    "wait": {"waits", "waited", "waiting"},
-    "carry": {"carries", "carried", "carrying"},
-    "fall": {"falls", "fell", "fallen", "falling"},
-    "hear": {"hears", "heard", "hearing"},
-    "begin": {"begins", "began", "begun", "beginning"},
-    "keep": {"keeps", "kept", "keeping"},
-    "hold": {"holds", "held", "holding"},
-    "count": {"counts", "counted", "counting"},
-    "spell": {"spells", "spelled", "spelling"},
-    "spend": {"spends", "spent", "spending"},
+# 值 = (三单, 过去式, 过去分词, 现在分词)；原形就是键本身
+_VERB_TABLE: dict[str, tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = {
+    "like":       (("likes",),          ("liked",),     ("liked",),      ("liking",)),
+    "love":       (("loves",),          ("loved",),     ("loved",),      ("loving",)),
+    "play":       (("plays",),          ("played",),    ("played",),     ("playing",)),
+    "run":        (("runs",),           ("ran",),       ("run",),        ("running",)),
+    "see":        (("sees",),           ("saw",),       ("seen",),       ("seeing",)),
+    "go":         (("goes",),           ("went",),      ("gone",),       ("going",)),
+    "come":       (("comes",),          ("came",),      ("come",),       ("coming",)),
+    "eat":        (("eats",),           ("ate",),       ("eaten",),      ("eating",)),
+    "drink":      (("drinks",),         ("drank",),     ("drunk",),      ("drinking",)),
+    "read":       (("reads",),          ("read",),      ("read",),       ("reading",)),
+    "write":      (("writes",),         ("wrote",),     ("written",),    ("writing",)),
+    "sing":       (("sings",),          ("sang",),      ("sung",),       ("singing",)),
+    "draw":       (("draws",),          ("drew",),      ("drawn",),      ("drawing",)),
+    "swim":       (("swims",),          ("swam",),      ("swum",),       ("swimming",)),
+    "jump":       (("jumps",),          ("jumped",),    ("jumped",),     ("jumping",)),
+    "walk":       (("walks",),          ("walked",),    ("walked",),     ("walking",)),
+    "talk":       (("talks",),          ("talked",),    ("talked",),     ("talking",)),
+    "look":       (("looks",),          ("looked",),    ("looked",),     ("looking",)),
+    "help":       (("helps",),          ("helped",),    ("helped",),     ("helping",)),
+    "want":       (("wants",),          ("wanted",),    ("wanted",),     ("wanting",)),
+    "need":       (("needs",),          ("needed",),    ("needed",),     ("needing",)),
+    "live":       (("lives",),          ("lived",),     ("lived",),      ("living",)),
+    "sleep":      (("sleeps",),         ("slept",),     ("slept",),      ("sleeping",)),
+    "sit":        (("sits",),           ("sat",),       ("sat",),        ("sitting",)),
+    "stand":      (("stands",),         ("stood",),     ("stood",),      ("standing",)),
+    "get":        (("gets",),           ("got",),       ("gotten",),     ("getting",)),
+    "make":       (("makes",),          ("made",),      ("made",),       ("making",)),
+    "take":       (("takes",),          ("took",),      ("taken",),      ("taking",)),
+    "give":       (("gives",),          ("gave",),      ("given",),      ("giving",)),
+    "find":       (("finds",),          ("found",),     ("found",),      ("finding",)),
+    "think":      (("thinks",),         ("thought",),   ("thought",),    ("thinking",)),
+    "know":       (("knows",),          ("knew",),      ("known",),      ("knowing",)),
+    "say":        (("says",),           ("said",),      ("said",),       ("saying",)),
+    "tell":       (("tells",),          ("told",),      ("told",),       ("telling",)),
+    "ask":        (("asks",),           ("asked",),     ("asked",),      ("asking",)),
+    "answer":     (("answers",),        ("answered",),  ("answered",),   ("answering",)),
+    "open":       (("opens",),          ("opened",),    ("opened",),     ("opening",)),
+    "close":      (("closes",),         ("closed",),    ("closed",),     ("closing",)),
+    "clean":      (("cleans",),         ("cleaned",),   ("cleaned",),    ("cleaning",)),
+    "cook":       (("cooks",),          ("cooked",),    ("cooked",),     ("cooking",)),
+    "wash":       (("washes",),         ("washed",),    ("washed",),     ("washing",)),
+    "watch":      (("watches",),        ("watched",),   ("watched",),    ("watching",)),
+    "listen":     (("listens",),        ("listened",),  ("listened",),   ("listening",)),
+    "learn":      (("learns",),         ("learned",),   ("learned",),    ("learning",)),
+    "study":      (("studies",),        ("studied",),   ("studied",),    ("studying",)),
+    "buy":        (("buys",),           ("bought",),    ("bought",),     ("buying",)),
+    "put":        (("puts",),           ("put",),       ("put",),        ("putting",)),
+    "stop":       (("stops",),          ("stopped",),   ("stopped",),    ("stopping",)),
+    "start":      (("starts",),         ("started",),   ("started",),    ("starting",)),
+    "try":        (("tries",),          ("tried",),     ("tried",),      ("trying",)),
+    "use":        (("uses",),           ("used",),      ("used",),       ("using",)),
+    "call":       (("calls",),          ("called",),    ("called",),     ("calling",)),
+    "feel":       (("feels",),          ("felt",),      ("felt",),       ("feeling",)),
+    "fly":        (("flies",),          ("flew",),      ("flown",),      ("flying",)),
+    "rain":       (("rains",),          ("rained",),    ("rained",),     ("raining",)),
+    "snow":       (("snows",),          ("snowed",),    ("snowed",),     ("snowing",)),
+    "smile":      (("smiles",),         ("smiled",),    ("smiled",),     ("smiling",)),
+    "cry":        (("cries",),          ("cried",),     ("cried",),      ("crying",)),
+    "laugh":      (("laughs",),         ("laughed",),   ("laughed",),    ("laughing",)),
+    "send":       (("sends",),          ("sent",),      ("sent",),       ("sending",)),
+    "meet":       (("meets",),          ("met",),       ("met",),        ("meeting",)),
+    "wait":       (("waits",),          ("waited",),    ("waited",),     ("waiting",)),
+    "carry":      (("carries",),        ("carried",),   ("carried",),    ("carrying",)),
+    "fall":       (("falls",),          ("fell",),      ("fallen",),     ("falling",)),
+    "hear":       (("hears",),          ("heard",),     ("heard",),      ("hearing",)),
+    "begin":      (("begins",),         ("began",),     ("begun",),      ("beginning",)),
+    "keep":       (("keeps",),          ("kept",),      ("kept",),       ("keeping",)),
+    "hold":       (("holds",),          ("held",),      ("held",),       ("holding",)),
+    "count":      (("counts",),         ("counted",),   ("counted",),    ("counting",)),
+    "spell":      (("spells",),         ("spelled",),   ("spelled",),    ("spelling",)),
+    "spend":      (("spends",),         ("spent",),     ("spent",),      ("spending",)),
 }
 
-# 所有可识别动词形式（含原形、三单、过去式、过去分词、-ing）
-VERB_FORMS: set[str] = set(_VERB_FORMS) | {f for forms in _VERB_FORMS.values() for f in forms}
-# 只用一般现在时的形式：原形 + 三单（排除 -ing / -ed / 不规则过去式）
-VERB_PRESENT_FORMS: set[str] = {
-    form
-    for form in VERB_FORMS
-    if not form.endswith("ing")
-    and not (form.endswith("ed") and form not in NOT_PAST)
-    and form not in PAST_IRREGULAR
-}
+# 五种形式各自独立成集合，互不推导
+BASE_FORMS: set[str] = set(_VERB_TABLE)
+THIRD_PERSON_FORMS: set[str] = {f for v in _VERB_TABLE.values() for f in v[0]}
+PAST_FORMS: set[str] = {f for v in _VERB_TABLE.values() for f in v[1]}
+PARTICIPLE_FORMS: set[str] = {f for v in _VERB_TABLE.values() for f in v[2]}
+ING_FORMS: set[str] = {f for v in _VERB_TABLE.values() for f in v[3]}
 
+# 全部动词形式：用于判断"这句到底有没有谓语"
+VERB_FORMS: set[str] = BASE_FORMS | THIRD_PERSON_FORMS | PAST_FORMS | PARTICIPLE_FORMS | ING_FORMS
+
+# 一般现在时的证据只允许来自"原形 + 三单"，不从其他形式里排除推导
+VERB_PRESENT_FORMS: set[str] = BASE_FORMS | THIRD_PERSON_FORMS
 
 def _tokens(sentence: str) -> list[tuple[str, str]]:
     """返回 (原文, 归一化) 列表。"""
@@ -243,6 +248,15 @@ def _detect(sentence: str) -> tuple[set[str], list[str]]:
         if any(w in present_evidence for w in words):
             features.add("present_simple")
 
+    # 只有过去分词/现在分词、却没有 be/have 助动词，也没有任何时态特征：
+    # 例如 "The food eaten." / "The book written." / "Gone home." ——结构不完整，交人工复核。
+    # 这一步必须在一般现在时判定之后，且过去分词永远不算一般现在时证据。
+    STRUCTURE_FEATURES = {"present_simple", "past", "future", "perfect", "continuous",
+                          "passive", "modal", "be_verb", "third_person"}
+    if not (features & STRUCTURE_FEATURES):
+        if any(w in PARTICIPLE_FORMS or w in ING_FORMS or w in PARTICIPLE_IRREGULAR for w in words):
+            notes.append("只有过去分词或现在分词、缺少 be/have 助动词，句子结构不完整")
+
     if len(words) > MAX_RELIABLE_TOKENS:
         notes.append(f"句子较长（{len(words)} 个词），超出规则可靠判断范围")
 
@@ -300,10 +314,12 @@ def describe_capability() -> dict:
             "句子少于 2 个词",
             "含分号或冒号等复杂标点",
             "未检出任何可识别的谓语动词",
+            "只有过去分词或现在分词、缺少 be/have 助动词",
         ],
         "limits": [
             "不是完整英语语法分析器，无法覆盖所有语法现象",
-            "谓语动词靠有限词表识别（约 70 个高频动词），表外动词不算动词证据",
+            "谓语动词靠有限词典识别（约 70 个高频动词），表外动词不算动词证据",
+            "一般现在时证据只取原形与三单，过去分词一律不算（见 _VERB_TABLE 五种形式分栏）",
             "不判断时态一致性、主谓一致以外的细节",
             "规则判不了的结构一律标记人工复核，绝不当作通过",
         ],

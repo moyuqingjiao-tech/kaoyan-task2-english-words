@@ -148,3 +148,101 @@ def test_46_unknown_verb_goes_to_manual_review():
     # 认得出的才放行判断
     assert predicate_verbs(["i", "like", "it"]) == {"like"}
     assert check_grammar(["I like it."], BASE_RULES).status == "passed"
+
+
+# ---------------------------------------------------------------------------
+# 47-56：动词形式分栏——过去分词不得被当成一般现在时（GPT 第二次复验意见）
+# 结构保证：VERB_PRESENT_FORMS 只由「原形 + 三单」组成，不从其他形式反推
+# ---------------------------------------------------------------------------
+
+def test_47_present_simple_passes():
+    """A. I like apples. → 一般现在时，passed。"""
+    features, _ = _detect("I like apples.")
+    assert "present_simple" in features
+    assert check_grammar(["I like apples."], BASE_RULES).status == "passed"
+
+
+def test_48_third_person_passes():
+    """B. He likes apples. → 一般现在时 + 三单，passed。"""
+    features, _ = _detect("He likes apples.")
+    assert {"present_simple", "third_person"} <= features
+    assert check_grammar(["He likes apples."], BASE_RULES).status == "passed"
+
+
+def test_49_gone_not_present_simple():
+    """C. Gone home. → 不是一般现在时，manual_review。"""
+    features, notes = _detect("Gone home.")
+    assert "present_simple" not in features
+    assert notes
+    report = check_grammar(["Gone home."], BASE_RULES)
+    assert report.status == "manual_review"
+    assert report.passed is False
+
+
+def test_50_eaten_not_present_simple():
+    """D. The food eaten. → 不是一般现在时，manual_review。"""
+    features, _ = _detect("The food eaten.")
+    assert "present_simple" not in features
+    assert check_grammar(["The food eaten."], BASE_RULES).status == "manual_review"
+
+
+def test_51_written_not_present_simple():
+    """E. The book written. → 不是一般现在时，manual_review。"""
+    features, _ = _detect("The book written.")
+    assert "present_simple" not in features
+    assert check_grammar(["The book written."], BASE_RULES).status == "manual_review"
+
+
+def test_52_perfect_without_present_simple():
+    """F. I have eaten. → 现在完成时，不附带一般现在时。"""
+    features, _ = _detect("I have eaten.")
+    assert "perfect" in features
+    assert "present_simple" not in features
+    rules = [i.rule for i in check_grammar(["I have eaten."], BASE_RULES).issues]
+    assert rules == ["现在完成时"]
+
+
+def test_53_past_without_present_simple():
+    """G. I saw a cat. → 一般过去时，不附带一般现在时。"""
+    features, _ = _detect("I saw a cat.")
+    assert "past" in features
+    assert "present_simple" not in features
+    rules = [i.rule for i in check_grammar(["I saw a cat."], BASE_RULES).issues]
+    assert rules == ["一般过去时"]
+
+
+def test_54_continuous_still_detected():
+    """H. The cat is sleeping. → 现在进行时。"""
+    features, _ = _detect("The cat is sleeping.")
+    assert "continuous" in features
+    assert check_grammar(["The cat is sleeping."], BASE_RULES).status == "rejected"
+
+
+def test_55_modal_without_present_simple():
+    """I. I can play. → 情态动词，不附带一般现在时。"""
+    features, _ = _detect("I can play.")
+    assert "modal" in features
+    assert "present_simple" not in features
+
+
+def test_56_present_forms_only_base_and_third_person():
+    """J. 一般现在时词表只允许「原形 + 三单」；所有不规则过去分词都被排除。"""
+    from app import grammar as g
+
+    # 结构保证：不是"排除法"推导出来的
+    assert g.VERB_PRESENT_FORMS == g.BASE_FORMS | g.THIRD_PERSON_FORMS
+
+    # 逐项检查：词表里的过去分词，只要与原形不同，就不得出现在一般现在时证据里
+    irregular = {"gone", "seen", "eaten", "taken", "written", "given", "drawn", "flown",
+                 "fallen", "begun", "sung", "swum", "known", "broken"}
+    changed = g.PARTICIPLE_FORMS - g.BASE_FORMS
+    assert changed, "过去分词集合不应为空"
+    assert not (changed & g.VERB_PRESENT_FORMS), "过去分词混进了一般现在时证据"
+    for word in irregular & g.PARTICIPLE_FORMS:
+        assert word not in g.VERB_PRESENT_FORMS
+    for word in ("gone", "seen", "eaten", "taken", "written", "given"):
+        assert word in g.PARTICIPLE_FORMS
+        assert word not in g.VERB_PRESENT_FORMS
+
+    # 词表外的 broken 走"未检出谓语"分支，同样不会放行
+    assert check_grammar(["The book broken."], BASE_RULES).status == "manual_review"
