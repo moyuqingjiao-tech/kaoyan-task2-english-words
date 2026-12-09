@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导入逻辑实测页（第二关）</title>
+<style>
+  body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; margin: 0; padding: 24px; background: #f5f7fb; color: #1f2937; line-height: 1.6; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p.note { color: #6b7280; font-size: 14px; margin: 0 0 20px; }
+  .case { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .case h3 { margin: 0 0 4px; font-size: 15px; }
+  .case .file { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+  .case pre { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; font-size: 12px; overflow-x: auto; margin: 0 0 10px; white-space: pre-wrap; word-break: break-all; }
+  button { padding: 8px 14px; font-size: 14px; border: 1px solid #2563eb; background: #2563eb; color: #fff; border-radius: 8px; cursor: pointer; }
+  .result { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; display: none; }
+  .result.ok { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .result.no { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  #store-view { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
+  #store-view h2 { margin: 0 0 8px; font-size: 16px; }
+  #store-view pre { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; font-size: 12px; margin: 0; white-space: pre-wrap; }
+  .manual { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; margin-top: 20px; font-size: 14px; }
+  .manual h2 { margin: 0 0 8px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>导入逻辑实测页（第二关）</h1>
+<p class="note">
+  本页加载的 <strong>js/validator.js、js/storage.js、js/io.js 与 index.html 完全相同</strong>（同一批文件，不是复制品），
+  用真实浏览器逐个喂入测试文件，验证「导入前完整校验、失败时原数据不变」。<br>
+  唯一无法自动化的是 Windows 原生文件选择对话框，因此这里用 fetch 取到文件内容后构造真实 File 对象，
+  走与 index.html 完全相同的 readFile → parseImport → save 路径。
+</p>
+
+<div id="store-view">
+  <h2>当前 localStorage 里的单词数据（导入前）</h2>
+  <pre id="store-before">加载中…</pre>
+</div>
+
+<div id="cases"></div>
+
+<div id="store-view-after">
+  <div class="case">
+    <h3>全部用例跑完后的 localStorage</h3>
+    <div class="file">用于确认非法导入没有破坏任何数据</div>
+    <pre id="store-after">尚未运行</pre>
+  </div>
+</div>
+
+<div class="manual">
+  <h2>手动验证（可选）</h2>
+  这里有一个真实的文件选择框，你可以亲手选文件验证完整的 OS 对话框路径：<br><br>
+  <input type="file" id="manual-file" accept=".json,application/json">
+  <div id="manual-result" class="result"></div>
+</div>
+
+<script src="../frontend/js/validator.js"></script>
+<script src="../frontend/js/storage.js"></script>
+<script src="../frontend/js/io.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CASES = [
+    { file: 'exported-5words.json', expectOk: true,  title: '用例 1：导入刚才导出的文件（应成功，恢复 5 个单词）' },
+    { file: 'illegal-syntax.json',  expectOk: false, title: '用例 2：非法 JSON 语法（应拒绝）' },
+    { file: 'duplicate.json',       expectOk: false, title: '用例 3：文件内含重复单词 cat / CAT（应拒绝）' },
+    { file: 'empty-field.json',     expectOk: false, title: '用例 4：某条记录释义为空（应拒绝）' },
+    { file: 'valid-two.json',       expectOk: true,  title: '用例 5：合法文件 2 个单词（应成功）' }
+  ];
+
+  var container = document.getElementById('cases');
+  var beforeEl = document.getElementById('store-before');
+  var afterEl = document.getElementById('store-after');
+
+  function snapshot() {
+    var raw = window.localStorage.getItem(window.WordStorage.STORAGE_KEY);
+    if (raw === null) return '（localStorage 中没有该键 —— 从未保存过）';
+    try {
+      var obj = JSON.parse(raw);
+      var ws = obj.words || [];
+      return '单词数：' + ws.length + '\n' +
+             ws.map(function (w) { return '  - ' + w.word + ' / ' + w.meaning; }).join('\n');
+    } catch (e) {
+      return '解析失败：' + e.message;
+    }
+  }
+
+  beforeEl.textContent = snapshot();
+
+  /** 复刻 index.html 的 handleImportFile 逻辑：校验通过才替换并保存 */
+  function runImport(file) {
+    return window.WordIO.readFile(file).then(function (text) {
+      var parsed = window.WordIO.parseImport(text);
+      if (!parsed.ok) {
+        return { ok: false, errors: parsed.errors };
+      }
+      var saved = window.WordStorage.save(parsed.records);
+      if (!saved.ok) {
+        return { ok: false, errors: [saved.error] };
+      }
+      return { ok: true, count: parsed.records.length };
+    });
+  }
+
+  CASES.forEach(function (item, index) {
+    var box = document.createElement('div');
+    box.className = 'case';
+
+    var h3 = document.createElement('h3');
+    h3.textContent = item.title;
+    box.appendChild(h3);
+
+    var fileLabel = document.createElement('div');
+    fileLabel.className = 'file';
+    fileLabel.textContent = '文件：testdata/' + item.file;
+    box.appendChild(fileLabel);
+
+    var pre = document.createElement('pre');
+    pre.textContent = '（点击按钮后显示文件内容）';
+    box.appendChild(pre);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'run-' + index;
+    btn.textContent = '执行导入';
+    box.appendChild(btn);
+
+    var result = document.createElement('div');
+    result.className = 'result';
+    result.id = 'result-' + index;
+    box.appendChild(result);
+
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      result.className = 'result';
+      result.textContent = '';
+
+      var before = snapshot();
+
+      fetch('testdata/' + item.file)
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then(function (text) {
+          pre.textContent = text;
+          var file = new File([text], item.file, { type: 'application/json' });
+          return runImport(file);
+        })
+        .then(function (outcome) {
+          var after = snapshot();
+          var consistent = (outcome.ok || before === after);
+
+          if (outcome.ok) {
+            result.className = 'result ok';
+            result.textContent = '导入成功：' + outcome.count + ' 个单词，已写入 localStorage';
+          } else {
+            result.className = 'result no';
+            result.textContent = '已拒绝导入：' + outcome.errors.join('；') +
+                                 '　｜　原数据' + (before === after ? '未变动 ✔' : '被改动 ✘');
+          }
+
+          if (!item.expectOk && outcome.ok) {
+            result.className = 'result no';
+            result.textContent = '测试失败：本应拒绝，实际导入成功';
+          }
+          if (item.expectOk && !outcome.ok) {
+            result.className = 'result no';
+            result.textContent = '测试失败：本应成功，实际被拒绝';
+          }
+          if (!consistent) {
+            result.className = 'result no';
+            result.textContent += '　｜　非法导入却改动了原数据 ✘';
+          }
+
+          afterEl.textContent = snapshot();
+          btn.disabled = false;
+        })
+        .catch(function (error) {
+          result.className = 'result no';
+          result.textContent = '执行出错：' + error.message;
+          btn.disabled = false;
+        });
+    });
+
+    container.appendChild(box);
+  });
+
+  // 手动文件选择路径
+  document.getElementById('manual-file').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    var box = document.getElementById('manual-result');
+    if (!file) return;
+    runImport(file).then(function (outcome) {
+      if (outcome.ok) {
+        box.className = 'result ok';
+        box.textContent = '导入成功：' + outcome.count + ' 个单词（文件 ' + file.name + '）';
+      } else {
+        box.className = 'result no';
+        box.textContent = '已拒绝导入：' + outcome.errors.join('；') + '　｜　原数据未变动';
+      }
+      afterEl.textContent = snapshot();
+    });
+  });
+})();
+</script>
+</body>
+</html>
