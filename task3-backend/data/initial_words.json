@@ -1,0 +1,9 @@
+{
+  "words": [
+    { "word": "cat", "meaning": "猫", "part_of_speech": "名词", "example": "The cat is sleeping." },
+    { "word": "dog", "meaning": "狗", "part_of_speech": "名词", "example": "The dog runs fast." },
+    { "word": "sky", "meaning": "天空", "part_of_speech": "名词", "example": "The sky is blue." },
+    { "word": "tree", "meaning": "树", "part_of_speech": "名词", "example": "A tree is tall." },
+    { "word": "happy", "meaning": "快乐的", "part_of_speech": "形容词", "example": "I am happy today." }
+  ]
+}

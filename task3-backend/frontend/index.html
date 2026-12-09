@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语伴学 · 单词管理（第三关・API 版）</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>英语伴学 · 单词管理</h1>
+    <p>数据来自 SQLite 数据库，通过 HTTP API 读写（第三关）</p>
+  </header>
+
+  <section class="panel">
+    <div class="toolbar">
+      <strong>当前单词：<span id="word-count">0</span> 个</strong>
+      <input id="search-input" type="search" placeholder="搜索英文或中文…" aria-label="搜索单词">
+      <button id="add-btn" type="button">+ 新增单词</button>
+    </div>
+    <div id="message-bar" class="message" hidden></div>
+    <div id="word-list" class="cards"></div>
+    <div id="empty-state" class="empty" hidden></div>
+  </section>
+</main>
+
+<div id="form-modal" class="modal" hidden>
+  <div class="modal-box">
+    <h2 id="form-title">新增单词</h2>
+    <form id="word-form">
+      <label>英文单词 <input id="field-word" required></label>
+      <label>中文释义 <input id="field-meaning" required></label>
+      <label>词性 <input id="field-pos" required></label>
+      <label>例句 <textarea id="field-example" required rows="3"></textarea></label>
+      <div id="form-error" class="form-error" hidden></div>
+      <div class="modal-actions">
+        <button id="form-cancel" type="button">取消</button>
+        <button type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal" hidden>
+  <div class="modal-box">
+    <h2>确认删除</h2>
+    <p id="confirm-text"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" type="button">取消</button>
+      <button id="confirm-ok" type="button" class="danger">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
