@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>英语跟读 · 第五关语音系统</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2024; --muted:#5f6b76;
+    --line:#e3e7ec; --brand:#2f6fd0; --brand-ink:#1b4c96;
+    --ok:#0f7b46; --ok-bg:#e8f5ee; --warn:#9a6100; --warn-bg:#fdf3e0;
+    --bad:#b3261e; --bad-bg:#fdecea; --idle:#eef1f5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;
+    font-size:15px;line-height:1.6;}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px;}
+  h1{font-size:22px;margin:0 0 4px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px;margin-bottom:16px;}
+  .card h2{font-size:15px;margin:0 0 12px;font-weight:600;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  label{font-size:13px;color:var(--muted);}
+  select,input[type=text]{padding:7px 9px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;font-size:14px;color:var(--ink);}
+  select:focus,input:focus{outline:2px solid #bcd3f5;outline-offset:1px;}
+  button{border:1px solid transparent;border-radius:9px;padding:9px 16px;font-size:14px;
+    cursor:pointer;background:var(--idle);color:var(--ink);transition:.15s;}
+  button:hover:not(:disabled){filter:brightness(.97);}
+  button:disabled{opacity:.5;cursor:not-allowed;}
+  button.primary{background:var(--brand);color:#fff;}
+  button.danger{background:var(--bad);color:#fff;}
+  button.rec{background:var(--bad);color:#fff;min-width:130px;}
+  button.rec.on{background:#fff;color:var(--bad);border-color:var(--bad);
+    animation:pulse 1.2s infinite;}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(179,38,30,.12);}}
+  .sentence{font-size:20px;line-height:1.55;padding:14px 16px;background:#f9fbfd;
+    border:1px dashed var(--line);border-radius:10px;margin:6px 0 12px;}
+  .status{font-size:13px;color:var(--muted);min-height:20px;}
+  .status.err{color:var(--bad);}
+  .score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 4px;}
+  .score-box{background:#f9fbfd;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;}
+  .score-box .k{font-size:12px;color:var(--muted);}
+  .score-box .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .score-box .v small{font-size:12px;font-weight:400;color:var(--muted);}
+  .words{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .w{padding:5px 9px;border-radius:8px;background:var(--idle);font-size:14px;
+    border:1px solid var(--line);}
+  .w.ok{background:var(--ok-bg);border-color:#bfe3d1;color:var(--ok);}
+  .w.unclear{background:var(--warn-bg);border-color:#f0d7a8;color:var(--warn);}
+  .w.bad{background:var(--bad-bg);border-color:#f3c9c5;color:var(--bad);font-weight:600;}
+  .w.missing{background:#f1f3f5;border-color:#d8dde3;color:#7a848e;text-decoration:line-through;}
+  .w.extra{background:#eef0ff;border-color:#cdd3f5;color:#3b45a8;}
+  .w .num{font-size:11px;color:inherit;opacity:.65;margin-right:6px;}
+  ul.issues{margin:8px 0 0;padding-left:18px;font-size:13px;color:#41484f;}
+  ul.issues li{margin:3px 0;}
+  .hint{background:#fff8ec;border-left:3px solid #e0a32e;padding:9px 12px;
+    border-radius:6px;font-size:13px;margin:8px 0;}
+  .meta{font-size:12px;color:var(--muted);margin-top:8px;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;
+    background:var(--idle);color:var(--muted);margin-left:6px;}
+  .badge.low{background:var(--bad-bg);color:var(--bad);}
+  .badge.medium{background:var(--warn-bg);color:var(--warn);}
+  .badge.high{background:var(--ok-bg);color:var(--ok);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);}
+  th{color:var(--muted);font-weight:500;font-size:12px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){.split{grid-template-columns:1fr}
+    .score-grid{grid-template-columns:repeat(2,1fr)}}
+  .sep{height:1px;background:var(--line);margin:14px 0;}
+  .tag{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef2f7;color:#4b5865;}
+  .tag.real{background:var(--ok-bg);color:var(--ok);}
+  .tag.rule{background:var(--warn-bg);color:var(--warn);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>英语跟读 · 语音系统</h1>
+  <div class="sub">
+    目标句 → 播放示范 → 录音 → 上传 → <b>识别文本</b> 与 <b>发音评分</b> 分别展示。
+    识别对了不代表发音好，评分以右侧分项与逐词结果为准。
+  </div>
+
+  <div class="card">
+    <h2>1. 选择目标句（也可自己输入）</h2>
+    <div class="row">
+      <select id="sentenceSel" style="flex:1;min-width:280px">
+        <option value="Three thin fish swim in the sea.">A. Three thin fish swim in the sea.</option>
+        <option value="I like red flowers.">B. I like red flowers.</option>
+        <option value="The boy reads a book.">C. The boy reads a book.</option>
+        <option value="My mother makes breakfast.">D. My mother makes breakfast.</option>
+        <option value="I want to play with my friends.">E. I want to play with my friends.</option>
+        <option value="Hello! My name is Tom.">F. Hello! My name is Tom.</option>
+        <option value="The three children play in the park.">G. The three children play in the park.</option>
+        <option value="__custom__">—— 自己输入 ——</option>
+      </select>
+      <input type="text" id="customText" placeholder="自定义目标句" style="flex:1;min-width:220px;display:none" />
+    </div>
+    <div class="sentence" id="targetShow">Three thin fish swim in the sea.</div>
+    <div class="row">
+      <label for="voiceSel">声音</label>
+      <select id="voiceSel"></select>
+      <label for="rateSel">语速</label>
+      <select id="rateSel">
+        <option value="normal">正常</option>
+        <option value="slow">慢速</option>
+      </select>
+      <button id="playBtn" class="primary">播放示范</button>
+      <span class="status" id="ttsStatus"></span>
+    </div>
+    <audio id="player" controls style="width:100%;margin-top:12px;display:none"></audio>
+    <div class="meta" id="ttsMeta"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 录音并提交</h2>
+    <div class="row">
+      <button id="recBtn" class="rec">● 开始录音</button>
+      <span class="status" id="recStatus">点击后朗读上方句子，读完再点一次停止。</span>
+      <button id="submitBtn" class="primary" disabled>提交评分</button>
+      <button id="resetBtn">重来</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>或上传已有音频</label>
+      <input type="file" id="audioFile" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac" />
+      <span class="meta" id="fileName"></span>
+    </div>
+    <audio id="recPlayer" controls style="width:100%;margin-top:12px;display:none"></audio>
+    <div class="status" id="reqStatus"></div>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h2>3. 识别文本（ASR 结果）<span class="tag" id="asrTag">—</span></h2>
+      <div id="asrText" style="font-size:17px;min-height:28px">—</div>
+      <div class="meta" id="asrMeta"></div>
+      <div class="status" id="asrNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>4. 发音评分（独立评测结果）<span class="tag rule" id="pronTag">—</span></h2>
+      <div class="score-grid">
+        <div class="score-box"><div class="k">总分</div><div class="v" id="sOverall">—</div></div>
+        <div class="score-box"><div class="k">准确度</div><div class="v" id="sAccuracy">—</div></div>
+        <div class="score-box"><div class="k">流利度</div><div class="v" id="sFluency">—</div></div>
+        <div class="score-box"><div class="k">完整度</div><div class="v" id="sCompleteness">—</div></div>
+      </div>
+      <div class="meta" id="confMeta"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. 逐词定位与问题</h2>
+    <div class="words" id="words"></div>
+    <div id="hints"></div>
+    <ul class="issues" id="issues"></ul>
+  </div>
+
+  <div class="card">
+    <h2>6. 最近练习记录</h2>
+    <table>
+      <thead><tr><th>时间</th><th>目标句</th><th>识别文本</th><th>总分</th><th>准确</th><th>流利</th><th>完整</th></tr></thead>
+      <tbody id="records"><tr><td colspan="7" style="color:#8b959e">还没有记录</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let mediaRecorder = null, chunks = [], recordedBlob = null, recordings = [];
+
+function setStatus(el, text, isErr=false){
+  el.textContent = text || '';
+  el.className = 'status' + (isErr ? ' err' : '');
+}
+function targetText(){
+  const sel = $('sentenceSel').value;
+  return sel === '__custom__' ? ($('customText').value || '').trim() : sel;
+}
+$('sentenceSel').addEventListener('change', () => {
+  const custom = $('sentenceSel').value === '__custom__';
+  $('customText').style.display = custom ? '' : 'none';
+  $('targetShow').textContent = targetText() || '（请输入目标句）';
+  resetResult();
+});
+$('customText').addEventListener('input', () => {
+  $('targetShow').textContent = targetText() || '（请输入目标句）';
+});
+
+async function loadVoices(){
+  try{
+    const r = await fetch('/api/tts/voices');
+    const j = await r.json();
+    if(j.error){ setStatus($('ttsStatus'), '声音列表加载失败：' + j.error.message, true); return; }
+    const sel = $('voiceSel');
+    sel.innerHTML = '';
+    const groups = {};
+    for(const v of j.voices){ (groups[v.locale] = groups[v.locale] || []).push(v); }
+    for(const loc of Object.keys(groups).sort()){
+      const og = document.createElement('optgroup'); og.label = loc;
+      for(const v of groups[loc]){
+        const o = document.createElement('option');
+        o.value = v.id; o.textContent = v.id.replace('Neural','') + ' / ' + v.gender;
+        og.appendChild(o);
+      }
+      sel.appendChild(og);
+    }
+    const preferred = j.voices.find(v => v.id === 'en-US-AriaNeural');
+    if(preferred) sel.value = preferred.id;
+    $('ttsStatus').textContent = `共 ${j.count} 个英语声音，${j.locales.length} 个地区`;
+  }catch(e){ setStatus($('ttsStatus'), '声音列表加载失败：' + e, true); }
+}
+
+$('playBtn').addEventListener('click', async () => {
+  const text = targetText();
+  if(!text){ setStatus($('ttsStatus'), '请先输入目标句', true); return; }
+  $('playBtn').disabled = true;
+  setStatus($('ttsStatus'), '正在合成…');
+  try{
+    const r = await fetch('/api/tts', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text, voice: $('voiceSel').value, rate: $('rateSel').value})
+    });
+    const j = await r.json();
+    if(j.error){ setStatus($('ttsStatus'), `合成失败（${j.error.capability}）：${j.error.message}`, true); return; }
+    const p = $('player'); p.style.display=''; p.src = j.audio_url; await p.play().catch(()=>{});
+    setStatus($('ttsStatus'), '播放中');
+    $('ttsMeta').textContent =
+      `服务商 ${j.provider} / 模型 ${j.model} / 声音 ${j.voice} / 地区 ${j.locale} / 语速 ${j.rate} / 格式 ${j.audio_format} / ${j.chars} 字符 / ${j.latency_ms} ms`;
+  }catch(e){ setStatus($('ttsStatus'), '请求失败：' + e, true); }
+  finally{ $('playBtn').disabled = false; }
+});
+
+$('recBtn').addEventListener('click', async () => {
+  if(mediaRecorder && mediaRecorder.state === 'recording'){
+    mediaRecorder.stop();
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false}});
+    chunks = [];
+    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    mediaRecorder = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+    mediaRecorder.ondataavailable = (e) => { if(e.data.size) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      recordedBlob = new Blob(chunks, {type: chunks[0]?.type || 'audio/webm'});
+      const url = URL.createObjectURL(recordedBlob);
+      const p = $('recPlayer'); p.src = url; p.style.display='';
+      $('recBtn').textContent = '● 重新录音';
+      $('recBtn').classList.remove('on');
+      $('submitBtn').disabled = false;
+      setStatus($('recStatus'), `已录制 ${(recordedBlob.size/1024).toFixed(0)} KB，可试听后提交。`);
+      stream.getTracks().forEach(t => t.stop());
+    };
+    mediaRecorder.start();
+    $('recBtn').textContent = '■ 停止录音';
+    $('recBtn').classList.add('on');
+    setStatus($('recStatus'), '录音中…请朗读目标句');
+  }catch(e){
+    setStatus($('recStatus'), '无法访问麦克风：' + e + '（用 https 或 localhost 打开页面）', true);
+  }
+});
+
+$('resetBtn').addEventListener('click', () => {
+  recordedBlob = null; chunks = [];
+  $('recPlayer').style.display='none';
+  $('submitBtn').disabled = true;
+  $('recBtn').textContent = '● 开始录音';
+  $('audioFile').value = ''; $('fileName').textContent = '';
+  resetResult();
+  setStatus($('recStatus'), '已清空，可重新录音。');
+});
+
+// 上传已有音频：方便测试与「非实时录音」场景（任务书要求支持 wav/mp3 等格式）
+$('audioFile').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  if(!f){ return; }
+  recordedBlob = f;
+  $('fileName').textContent = `${f.name}（${(f.size/1024).toFixed(1)} KB，${f.type || '未知类型'}）`;
+  const url = URL.createObjectURL(f);
+  const p = $('recPlayer'); p.src = url; p.style.display='';
+  $('submitBtn').disabled = false;
+  $('recBtn').textContent = '● 开始录音';
+  $('recBtn').classList.remove('on');
+  setStatus($('recStatus'), '已选择本地音频，可试听后提交。');
+});
+
+function resetResult(){
+  $('asrText').textContent = '—'; $('asrMeta').textContent=''; $('asrNote').textContent='';
+  for(const id of ['sOverall','sAccuracy','sFluency','sCompleteness']) $(id).textContent = '—';
+  $('words').innerHTML=''; $('issues').innerHTML=''; $('hints').innerHTML='';
+  $('confMeta').textContent=''; $('reqStatus').textContent='';
+  $('asrTag').textContent='—'; $('asrTag').className='tag';
+  $('pronTag').textContent='—'; $('pronTag').className='tag rule';
+}
+
+$('submitBtn').addEventListener('click', async () => {
+  if(!recordedBlob){ setStatus($('recStatus'), '还没有录音', true); return; }
+  const text = targetText();
+  if(!text){ setStatus($('recStatus'), '请先输入目标句', true); return; }
+  $('submitBtn').disabled = true;
+  setStatus($('reqStatus'), '正在识别与评分（两项能力分别调用）…');
+  const fd = new FormData();
+  fd.append('file', recordedBlob, recordedBlob.name || 'take.webm');
+  fd.append('target_text', text);
+  try{
+    const r = await fetch('/api/practice', {method:'POST', body:fd});
+    const j = await r.json();
+    if(j.error){
+      setStatus($('reqStatus'), `提交失败（${j.error.capability}）：${j.error.message}`, true);
+      return;
+    }
+    renderAsr(j.asr); renderPron(j.pronunciation);
+    setStatus($('reqStatus'), `已完成，记录号 ${j.record_id}`);
+    loadRecords();
+  }catch(e){
+    setStatus($('reqStatus'), '请求失败：' + e, true);
+  }finally{ $('submitBtn').disabled = false; }
+});
+
+const ASR_STATUS = {ok:'识别成功', low_confidence:'置信度偏低', no_speech:'未检测到语音', failed:'识别失败'};
+function renderAsr(a){
+  const failed = a.status === 'failed';
+  $('asrTag').textContent = ASR_STATUS[a.status] || a.status;
+  $('asrTag').className = 'tag ' + (failed ? '' : 'real');
+  $('asrText').textContent = failed ? '（识别服务不可用）' : (a.text || '（空）');
+  $('asrMeta').textContent = failed
+    ? `服务商 ${a.provider}`
+    : `服务商 ${a.provider} / 模型 ${a.model} / 平均置信度 ${a.avg_confidence ?? '—'} / ${a.latency_ms} ms / 时长 ${a.audio.duration}s / 信噪比 ${a.audio.snr_db ?? '—'} dB`;
+  $('asrNote').textContent = a.status_reason || '';
+  if(a.audio && a.audio.warnings && a.audio.warnings.length){
+    $('asrNote').textContent += ' ' + a.audio.warnings.join('；');
+  }
+}
+function renderPron(p){
+  $('pronTag').textContent = p.reliable ? '可靠' : (p.confidence.level || '—');
+  $('pronTag').className = 'tag ' + (p.reliable ? 'real' : 'rule');
+  const fmt = (v) => v == null ? '—' : Number(v).toFixed(0);
+  $('sOverall').innerHTML = fmt(p.overall) + '<small>/100</small>';
+  $('sAccuracy').innerHTML = fmt(p.accuracy) + '<small>/100</small>';
+  $('sFluency').innerHTML = fmt(p.fluency) + '<small>/100</small>';
+  $('sCompleteness').innerHTML = fmt(p.completeness) + '<small>/100</small>';
+  const lvl = p.confidence.level || 'none';
+  $('confMeta').innerHTML =
+    `服务商 ${p.provider} <span class="badge ${lvl}">质量 ${lvl}</span>` +
+    (p.confidence.reasons && p.confidence.reasons.length ? `<br>${p.confidence.reasons.join('；')}` : '') +
+    (p.raw && p.raw.quality_cap != null && p.raw.quality_cap < 100 ? `<br>本次按质量上限 ${p.raw.quality_cap} 分封顶` : '');
+
+  const cls = {correct:'ok', unclear:'unclear', mispronounced:'bad', missing:'missing', extra:'extra'};
+  const wrap = $('words'); wrap.innerHTML = '';
+  for(const w of p.words){
+    const span = document.createElement('span');
+    span.className = 'w ' + (cls[w.status] || '');
+    const label = w.word || w.recognized || '?';
+    const num = (w.status === 'extra') ? '' : `<span class="num">${w.index + 1}</span>`;
+    span.innerHTML = num + label;
+    const tip = [w.status, w.score != null ? w.score + ' 分' : '', w.recognized ? '识别为 ' + w.recognized : '', w.issue || '']
+      .filter(Boolean).join(' · ');
+    span.title = tip;
+    wrap.appendChild(span);
+  }
+  const hints = $('hints'); hints.innerHTML = '';
+  for(const ph of (p.phonemes || [])){
+    const d = document.createElement('div'); d.className = 'hint';
+    d.textContent = `「${ph.word}」${ph.position} /${ph.expected.toLowerCase()}/ → /${ph.heard.toLowerCase()}/：${ph.advice}`;
+    hints.appendChild(d);
+  }
+  const ul = $('issues'); ul.innerHTML = '';
+  for(const it of (p.issues || [])){
+    const li = document.createElement('li'); li.textContent = it; ul.appendChild(li);
+  }
+  if(!(p.issues || []).length){
+    const li = document.createElement('li'); li.textContent = '本句没有发现明显问题。'; ul.appendChild(li);
+  }
+  const note = document.createElement('div');
+  note.className = 'meta';
+  note.textContent = p.disclosures && p.disclosures.note ? p.disclosures.note : '';
+  ul.appendChild(note);
+}
+
+async function loadRecords(){
+  try{
+    const r = await fetch('/api/records?limit=10');
+    const j = await r.json();
+    const tb = $('records');
+    if(!j.records.length){ tb.innerHTML = '<tr><td colspan="7" style="color:#8b959e">还没有记录</td></tr>'; return; }
+    tb.innerHTML = j.records.map(x => `<tr>
+      <td>${(x.ts||'').replace('T',' ').slice(5,19)}</td>
+      <td>${(x.target_text||'').slice(0,28)}</td>
+      <td>${(x.asr_text||'—').slice(0,28)}</td>
+      <td>${x.overall ?? '—'}</td><td>${x.accuracy ?? '—'}</td>
+      <td>${x.fluency ?? '—'}</td><td>${x.completeness ?? '—'}</td>
+    </tr>`).join('');
+  }catch(e){ /* 记录加载失败不影响主流程 */ }
+}
+
+loadVoices();
+loadRecords();
+</script>
+</body>
+</html>

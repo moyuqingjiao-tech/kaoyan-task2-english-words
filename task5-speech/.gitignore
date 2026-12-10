@@ -1,0 +1,42 @@
+# 密钥与本地环境
+.env
+.venv/
+venv/
+
+# 语音数据：录音绝不入库（含第三方真人录音）
+recordings/
+recordings/inbox/
+*.wav
+*.mp3
+*.webm
+*.ogg
+*.m4a
+*.flac
+# 但允许占位说明文件
+!recordings/README.md
+
+# 本地模型权重（约 180MB）
+models/
+
+# TTS 生成产物（体积大，交付时用脚本重跑即可）
+samples/*.mp3
+samples/*.wav
+
+# 运行产物
+reports/real-calls.jsonl
+reports/practice-records.jsonl
+reports/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+
+# 无头浏览器调试目录
+.cdp-profile/
+
+# 合成夹具（synthetic=true，非真人录音）需要入库以便复核
+!samples/fixtures/*.wav
+!samples/fixtures/manifest.json

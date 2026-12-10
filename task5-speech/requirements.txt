@@ -1,0 +1,22 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+httpx>=0.27
+numpy>=1.26
+
+# TTS：免密钥，微软 Edge 在线朗读通道
+edge-tts>=7.0
+
+# ASR：本地离线，CTranslate2 版 Whisper（不训练模型，只用官方权重）
+faster-whisper>=1.0
+av>=13.0
+
+# 音素比对：CMU 发音词典（本地数据，无需联网）
+cmudict>=1.0
+
+# 测试
+pytest>=8.0
+pytest-asyncio>=0.23

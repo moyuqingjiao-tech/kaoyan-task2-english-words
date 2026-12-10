@@ -1,0 +1,395 @@
+[
+  {
+    "case": "A_clear",
+    "asr_text": "3 thin fish swim in the sea.",
+    "avg_conf": 0.863,
+    "words": [
+      {
+        "word": "3",
+        "start": 0.0,
+        "end": 0.22,
+        "probability": 0.3970230519771576
+      },
+      {
+        "word": "thin",
+        "start": 0.22,
+        "end": 0.44,
+        "probability": 0.6889101266860962
+      },
+      {
+        "word": "fish",
+        "start": 0.44,
+        "end": 0.78,
+        "probability": 0.988204836845398
+      },
+      {
+        "word": "swim",
+        "start": 0.78,
+        "end": 1.04,
+        "probability": 0.9857392907142639
+      },
+      {
+        "word": "in",
+        "start": 1.04,
+        "end": 1.26,
+        "probability": 0.9940695762634277
+      },
+      {
+        "word": "the",
+        "start": 1.26,
+        "end": 1.36,
+        "probability": 0.9941675662994385
+      },
+      {
+        "word": "sea.",
+        "start": 1.36,
+        "end": 1.56,
+        "probability": 0.991341769695282
+      }
+    ]
+  },
+  {
+    "case": "A_slow",
+    "asr_text": "3 thin fish swim in the sea.",
+    "avg_conf": 0.896,
+    "words": [
+      {
+        "word": "3",
+        "start": 0.0,
+        "end": 0.28,
+        "probability": 0.47311317920684814
+      },
+      {
+        "word": "thin",
+        "start": 0.28,
+        "end": 0.62,
+        "probability": 0.8574316501617432
+      },
+      {
+        "word": "fish",
+        "start": 0.62,
+        "end": 1.12,
+        "probability": 0.9910228252410889
+      },
+      {
+        "word": "swim",
+        "start": 1.12,
+        "end": 1.58,
+        "probability": 0.9831075668334961
+      },
+      {
+        "word": "in",
+        "start": 1.58,
+        "end": 1.86,
+        "probability": 0.9874217510223389
+      },
+      {
+        "word": "the",
+        "start": 1.86,
+        "end": 2.04,
+        "probability": 0.9876378774642944
+      },
+      {
+        "word": "sea.",
+        "start": 2.04,
+        "end": 2.34,
+        "probability": 0.9943990111351013
+      }
+    ]
+  },
+  {
+    "case": "A_accent_in",
+    "asr_text": "3 10 fish swim in the sea.",
+    "avg_conf": 0.779,
+    "words": [
+      {
+        "word": "3",
+        "start": 0.0,
+        "end": 0.24,
+        "probability": 0.3818192481994629
+      },
+      {
+        "word": "10",
+        "start": 0.24,
+        "end": 0.5,
+        "probability": 0.2986266314983368
+      },
+      {
+        "word": "fish",
+        "start": 0.5,
+        "end": 0.78,
+        "probability": 0.9085959196090698
+      },
+      {
+        "word": "swim",
+        "start": 0.78,
+        "end": 1.06,
+        "probability": 0.9069229960441589
+      },
+      {
+        "word": "in",
+        "start": 1.06,
+        "end": 1.26,
+        "probability": 0.9922090768814087
+      },
+      {
+        "word": "the",
+        "start": 1.26,
+        "end": 1.38,
+        "probability": 0.9791836738586426
+      },
+      {
+        "word": "sea.",
+        "start": 1.38,
+        "end": 1.6,
+        "probability": 0.9890176057815552
+      }
+    ]
+  },
+  {
+    "case": "A_accent_au",
+    "asr_text": "3 thin fish swim in the sea.",
+    "avg_conf": 0.891,
+    "words": [
+      {
+        "word": "3",
+        "start": 0.0,
+        "end": 0.26,
+        "probability": 0.597029447555542
+      },
+      {
+        "word": "thin",
+        "start": 0.26,
+        "end": 0.48,
+        "probability": 0.7388423681259155
+      },
+      {
+        "word": "fish",
+        "start": 0.48,
+        "end": 0.8,
+        "probability": 0.9554283022880554
+      },
+      {
+        "word": "swim",
+        "start": 0.8,
+        "end": 1.02,
+        "probability": 0.967315137386322
+      },
+      {
+        "word": "in",
+        "start": 1.02,
+        "end": 1.2,
+        "probability": 0.9952591061592102
+      },
+      {
+        "word": "the",
+        "start": 1.2,
+        "end": 1.3,
+        "probability": 0.9921189546585083
+      },
+      {
+        "word": "sea.",
+        "start": 1.3,
+        "end": 1.52,
+        "probability": 0.9911885261535645
+      }
+    ]
+  },
+  {
+    "case": "B_clear",
+    "asr_text": "I like red flowers.",
+    "avg_conf": 0.934,
+    "words": [
+      {
+        "word": "I",
+        "start": 0.0,
+        "end": 0.16,
+        "probability": 0.8967150449752808
+      },
+      {
+        "word": "like",
+        "start": 0.16,
+        "end": 0.36,
+        "probability": 0.9672260880470276
+      },
+      {
+        "word": "red",
+        "start": 0.36,
+        "end": 0.6,
+        "probability": 0.883082926273346
+      },
+      {
+        "word": "flowers.",
+        "start": 0.6,
+        "end": 0.94,
+        "probability": 0.9874507188796997
+      }
+    ]
+  },
+  {
+    "case": "C_clear",
+    "asr_text": "The Boy Reads a Book",
+    "avg_conf": 0.814,
+    "words": [
+      {
+        "word": "The",
+        "start": 0.0,
+        "end": 0.14,
+        "probability": 0.9001887440681458
+      },
+      {
+        "word": "Boy",
+        "start": 0.14,
+        "end": 0.36,
+        "probability": 0.6731922626495361
+      },
+      {
+        "word": "Reads",
+        "start": 0.36,
+        "end": 0.82,
+        "probability": 0.7717422842979431
+      },
+      {
+        "word": "a",
+        "start": 0.82,
+        "end": 0.86,
+        "probability": 0.9008525013923645
+      },
+      {
+        "word": "Book",
+        "start": 0.86,
+        "end": 1.08,
+        "probability": 0.8240952491760254
+      }
+    ]
+  },
+  {
+    "case": "D_clear",
+    "asr_text": "My mother makes breakfast.",
+    "avg_conf": 0.957,
+    "words": [
+      {
+        "word": "My",
+        "start": 0.0,
+        "end": 0.2,
+        "probability": 0.872510552406311
+      },
+      {
+        "word": "mother",
+        "start": 0.2,
+        "end": 0.52,
+        "probability": 0.9586101770401001
+      },
+      {
+        "word": "makes",
+        "start": 0.52,
+        "end": 0.78,
+        "probability": 0.99796462059021
+      },
+      {
+        "word": "breakfast.",
+        "start": 0.78,
+        "end": 1.26,
+        "probability": 0.9992164373397827
+      }
+    ]
+  },
+  {
+    "case": "E_clear",
+    "asr_text": "I want to play with my friends.",
+    "avg_conf": 0.983,
+    "words": [
+      {
+        "word": "I",
+        "start": 0.0,
+        "end": 0.14,
+        "probability": 0.9039281606674194
+      },
+      {
+        "word": "want",
+        "start": 0.14,
+        "end": 0.3,
+        "probability": 0.9903870224952698
+      },
+      {
+        "word": "to",
+        "start": 0.3,
+        "end": 0.46,
+        "probability": 0.9976039528846741
+      },
+      {
+        "word": "play",
+        "start": 0.46,
+        "end": 0.62,
+        "probability": 0.997464656829834
+      },
+      {
+        "word": "with",
+        "start": 0.62,
+        "end": 0.8,
+        "probability": 0.9984318614006042
+      },
+      {
+        "word": "my",
+        "start": 0.8,
+        "end": 0.96,
+        "probability": 0.9958239793777466
+      },
+      {
+        "word": "friends.",
+        "start": 0.96,
+        "end": 1.3,
+        "probability": 0.9964727759361267
+      }
+    ]
+  },
+  {
+    "case": "F_clear",
+    "asr_text": "Victor and Vera visit very wet villages.",
+    "avg_conf": 0.856,
+    "words": [
+      {
+        "word": "Victor",
+        "start": 0.0,
+        "end": 0.3,
+        "probability": 0.8884868621826172
+      },
+      {
+        "word": "and",
+        "start": 0.3,
+        "end": 0.56,
+        "probability": 0.9213054776191711
+      },
+      {
+        "word": "Vera",
+        "start": 0.56,
+        "end": 0.76,
+        "probability": 0.7382999062538147
+      },
+      {
+        "word": "visit",
+        "start": 0.76,
+        "end": 1.16,
+        "probability": 0.9949583411216736
+      },
+      {
+        "word": "very",
+        "start": 1.16,
+        "end": 1.48,
+        "probability": 0.5221108794212341
+      },
+      {
+        "word": "wet",
+        "start": 1.48,
+        "end": 1.8,
+        "probability": 0.9307287335395813
+      },
+      {
+        "word": "villages.",
+        "start": 1.8,
+        "end": 2.14,
+        "probability": 0.9964763522148132
+      }
+    ]
+  }
+]

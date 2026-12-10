@@ -1,0 +1,2492 @@
+{
+  "generated_at": "2026-12-10T08:48:44+0800",
+  "whisper_model": "faster-whisper/base.en",
+  "tts": [
+    {
+      "text_key": "A",
+      "text": "Hello! My name is Tom.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 22,
+      "latency_ms": 1534,
+      "filename": "tts-edge-bfa5539f656d.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-bfa5539f656d.mp3",
+      "bytes": 21312,
+      "file_replayable": true
+    },
+    {
+      "text_key": "A",
+      "text": "Hello! My name is Tom.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-GuyNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 22,
+      "latency_ms": 1599,
+      "filename": "tts-edge-f146066be078.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-f146066be078.mp3",
+      "bytes": 20592,
+      "file_replayable": true
+    },
+    {
+      "text_key": "A",
+      "text": "Hello! My name is Tom.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 22,
+      "latency_ms": 1410,
+      "filename": "tts-edge-1166100bf0b6.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-1166100bf0b6.mp3",
+      "bytes": 32688,
+      "file_replayable": true
+    },
+    {
+      "text_key": "A",
+      "text": "Hello! My name is Tom.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-SoniaNeural",
+      "locale": "en-GB",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 22,
+      "latency_ms": 1589,
+      "filename": "tts-edge-a19ef7a29364.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-a19ef7a29364.mp3",
+      "bytes": 14832,
+      "file_replayable": true
+    },
+    {
+      "text_key": "A",
+      "text": "Hello! My name is Tom.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-RyanNeural",
+      "locale": "en-GB",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 22,
+      "latency_ms": 1493,
+      "filename": "tts-edge-2139cffd178e.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-2139cffd178e.mp3",
+      "bytes": 31824,
+      "file_replayable": true
+    },
+    {
+      "text_key": "B",
+      "text": "I like reading books.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 21,
+      "latency_ms": 1365,
+      "filename": "tts-edge-0714e01cb67a.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-0714e01cb67a.mp3",
+      "bytes": 13392,
+      "file_replayable": true
+    },
+    {
+      "text_key": "B",
+      "text": "I like reading books.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-GuyNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 21,
+      "latency_ms": 1379,
+      "filename": "tts-edge-63aaef39870c.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-63aaef39870c.mp3",
+      "bytes": 13248,
+      "file_replayable": true
+    },
+    {
+      "text_key": "B",
+      "text": "I like reading books.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 21,
+      "latency_ms": 1423,
+      "filename": "tts-edge-abeae7d94017.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-abeae7d94017.mp3",
+      "bytes": 20304,
+      "file_replayable": true
+    },
+    {
+      "text_key": "B",
+      "text": "I like reading books.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-SoniaNeural",
+      "locale": "en-GB",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 21,
+      "latency_ms": 1452,
+      "filename": "tts-edge-f0ed8d0fca5d.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-f0ed8d0fca5d.mp3",
+      "bytes": 11232,
+      "file_replayable": true
+    },
+    {
+      "text_key": "B",
+      "text": "I like reading books.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-RyanNeural",
+      "locale": "en-GB",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 21,
+      "latency_ms": 1673,
+      "filename": "tts-edge-02da8ea33d18.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-02da8ea33d18.mp3",
+      "bytes": 20304,
+      "file_replayable": true
+    },
+    {
+      "text_key": "C",
+      "text": "My family has four people.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 26,
+      "latency_ms": 7369,
+      "filename": "tts-edge-7583ef27a364.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-7583ef27a364.mp3",
+      "bytes": 15984,
+      "file_replayable": true
+    },
+    {
+      "text_key": "C",
+      "text": "My family has four people.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-GuyNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 26,
+      "latency_ms": 1379,
+      "filename": "tts-edge-76ba5b024077.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-76ba5b024077.mp3",
+      "bytes": 14976,
+      "file_replayable": true
+    },
+    {
+      "text_key": "C",
+      "text": "My family has four people.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 26,
+      "latency_ms": 1484,
+      "filename": "tts-edge-9043e6d20068.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-9043e6d20068.mp3",
+      "bytes": 24480,
+      "file_replayable": true
+    },
+    {
+      "text_key": "C",
+      "text": "My family has four people.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-SoniaNeural",
+      "locale": "en-GB",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 26,
+      "latency_ms": 1419,
+      "filename": "tts-edge-44052d1d5a36.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-44052d1d5a36.mp3",
+      "bytes": 13536,
+      "file_replayable": true
+    },
+    {
+      "text_key": "C",
+      "text": "My family has four people.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-RyanNeural",
+      "locale": "en-GB",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 26,
+      "latency_ms": 1629,
+      "filename": "tts-edge-c88941780688.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-c88941780688.mp3",
+      "bytes": 24192,
+      "file_replayable": true
+    },
+    {
+      "text_key": "D",
+      "text": "The three children play in the park.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 36,
+      "latency_ms": 1441,
+      "filename": "tts-edge-622acc2bdd4c.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-622acc2bdd4c.mp3",
+      "bytes": 16416,
+      "file_replayable": true
+    },
+    {
+      "text_key": "D",
+      "text": "The three children play in the park.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-GuyNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 36,
+      "latency_ms": 2035,
+      "filename": "tts-edge-605794783508.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-605794783508.mp3",
+      "bytes": 16704,
+      "file_replayable": true
+    },
+    {
+      "text_key": "D",
+      "text": "The three children play in the park.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 36,
+      "latency_ms": 1529,
+      "filename": "tts-edge-af92c159ec90.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-af92c159ec90.mp3",
+      "bytes": 25056,
+      "file_replayable": true
+    },
+    {
+      "text_key": "D",
+      "text": "The three children play in the park.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-SoniaNeural",
+      "locale": "en-GB",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 36,
+      "latency_ms": 1541,
+      "filename": "tts-edge-52c84f1534cf.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-52c84f1534cf.mp3",
+      "bytes": 14976,
+      "file_replayable": true
+    },
+    {
+      "text_key": "D",
+      "text": "The three children play in the park.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-RyanNeural",
+      "locale": "en-GB",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 36,
+      "latency_ms": 1449,
+      "filename": "tts-edge-b1c657e978ae.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-b1c657e978ae.mp3",
+      "bytes": 25488,
+      "file_replayable": true
+    },
+    {
+      "text_key": "E",
+      "text": "I want to learn English every day.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 34,
+      "latency_ms": 1445,
+      "filename": "tts-edge-f29ef9642a3c.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-f29ef9642a3c.mp3",
+      "bytes": 16272,
+      "file_replayable": true
+    },
+    {
+      "text_key": "E",
+      "text": "I want to learn English every day.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-GuyNeural",
+      "locale": "en-US",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 34,
+      "latency_ms": 1472,
+      "filename": "tts-edge-1e54a8a6ba71.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-1e54a8a6ba71.mp3",
+      "bytes": 16272,
+      "file_replayable": true
+    },
+    {
+      "text_key": "E",
+      "text": "I want to learn English every day.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-US-AriaNeural",
+      "locale": "en-US",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 34,
+      "latency_ms": 1481,
+      "filename": "tts-edge-84237d425471.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-84237d425471.mp3",
+      "bytes": 24912,
+      "file_replayable": true
+    },
+    {
+      "text_key": "E",
+      "text": "I want to learn English every day.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-SoniaNeural",
+      "locale": "en-GB",
+      "rate_requested": "normal",
+      "rate_applied": "+0%",
+      "audio_format": "mp3",
+      "chars": 34,
+      "latency_ms": 1394,
+      "filename": "tts-edge-699aec94b261.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-699aec94b261.mp3",
+      "bytes": 14688,
+      "file_replayable": true
+    },
+    {
+      "text_key": "E",
+      "text": "I want to learn English every day.",
+      "provider": "edge",
+      "model": "edge-neural",
+      "voice": "en-GB-RyanNeural",
+      "locale": "en-GB",
+      "rate_requested": "slow",
+      "rate_applied": "-35%",
+      "audio_format": "mp3",
+      "chars": 34,
+      "latency_ms": 1421,
+      "filename": "tts-edge-1979dd1e51cd.mp3",
+      "audio_url": "/api/tts/audio/tts-edge-1979dd1e51cd.mp3",
+      "bytes": 24624,
+      "file_replayable": true
+    }
+  ],
+  "asr": [
+    {
+      "scene": "清晰正常语速",
+      "case": "A_clear",
+      "reference_text": "Three thin fish swim in the sea.",
+      "recognized_text": "3 thin fish swim in the sea.",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.863,
+      "word_count": 7,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 1.87,
+      "snr_db": 40.4,
+      "latency_ms": 2854,
+      "words": [
+        {
+          "word": "3",
+          "start": 0.0,
+          "end": 0.22,
+          "probability": 0.397
+        },
+        {
+          "word": "thin",
+          "start": 0.22,
+          "end": 0.44,
+          "probability": 0.689
+        },
+        {
+          "word": "fish",
+          "start": 0.44,
+          "end": 0.78,
+          "probability": 0.988
+        },
+        {
+          "word": "swim",
+          "start": 0.78,
+          "end": 1.04,
+          "probability": 0.986
+        },
+        {
+          "word": "in",
+          "start": 1.04,
+          "end": 1.26,
+          "probability": 0.994
+        },
+        {
+          "word": "the",
+          "start": 1.26,
+          "end": 1.36,
+          "probability": 0.994
+        },
+        {
+          "word": "sea.",
+          "start": 1.36,
+          "end": 1.56,
+          "probability": 0.991
+        }
+      ]
+    },
+    {
+      "scene": "较慢语速",
+      "case": "A_slow",
+      "reference_text": "Three thin fish swim in the sea.",
+      "recognized_text": "3 thin fish swim in the sea.",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.896,
+      "word_count": 7,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 2.76,
+      "snr_db": 36.4,
+      "latency_ms": 941,
+      "words": [
+        {
+          "word": "3",
+          "start": 0.0,
+          "end": 0.28,
+          "probability": 0.473
+        },
+        {
+          "word": "thin",
+          "start": 0.28,
+          "end": 0.62,
+          "probability": 0.857
+        },
+        {
+          "word": "fish",
+          "start": 0.62,
+          "end": 1.12,
+          "probability": 0.991
+        },
+        {
+          "word": "swim",
+          "start": 1.12,
+          "end": 1.58,
+          "probability": 0.983
+        },
+        {
+          "word": "in",
+          "start": 1.58,
+          "end": 1.86,
+          "probability": 0.987
+        },
+        {
+          "word": "the",
+          "start": 1.86,
+          "end": 2.04,
+          "probability": 0.988
+        },
+        {
+          "word": "sea.",
+          "start": 2.04,
+          "end": 2.34,
+          "probability": 0.994
+        }
+      ]
+    },
+    {
+      "scene": "连续长句",
+      "case": "LONG_clear",
+      "reference_text": "I want to learn English every day and I read books with my mother after dinner.",
+      "recognized_text": "I want to learn English every day, and I read books with my mother after dinner.",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.986,
+      "word_count": 16,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 4.06,
+      "snr_db": 45.7,
+      "latency_ms": 1022,
+      "words": [
+        {
+          "word": "I",
+          "start": 0.0,
+          "end": 0.16,
+          "probability": 0.903
+        },
+        {
+          "word": "want",
+          "start": 0.16,
+          "end": 0.34,
+          "probability": 0.995
+        },
+        {
+          "word": "to",
+          "start": 0.34,
+          "end": 0.5,
+          "probability": 0.999
+        },
+        {
+          "word": "learn",
+          "start": 0.5,
+          "end": 0.68,
+          "probability": 0.995
+        },
+        {
+          "word": "English",
+          "start": 0.68,
+          "end": 0.98,
+          "probability": 0.99
+        },
+        {
+          "word": "every",
+          "start": 0.98,
+          "end": 1.28,
+          "probability": 0.932
+        },
+        {
+          "word": "day,",
+          "start": 1.28,
+          "end": 1.6,
+          "probability": 0.999
+        },
+        {
+          "word": "and",
+          "start": 1.84,
+          "end": 1.92,
+          "probability": 0.998
+        },
+        {
+          "word": "I",
+          "start": 1.92,
+          "end": 2.04,
+          "probability": 0.989
+        },
+        {
+          "word": "read",
+          "start": 2.04,
+          "end": 2.2,
+          "probability": 0.99
+        },
+        {
+          "word": "books",
+          "start": 2.2,
+          "end": 2.48,
+          "probability": 0.997
+        },
+        {
+          "word": "with",
+          "start": 2.48,
+          "end": 2.72,
+          "probability": 0.999
+        },
+        {
+          "word": "my",
+          "start": 2.72,
+          "end": 2.88,
+          "probability": 0.998
+        },
+        {
+          "word": "mother",
+          "start": 2.88,
+          "end": 3.14,
+          "probability": 0.986
+        },
+        {
+          "word": "after",
+          "start": 3.14,
+          "end": 3.42,
+          "probability": 0.999
+        },
+        {
+          "word": "dinner.",
+          "start": 3.42,
+          "end": 3.74,
+          "probability": 0.999
+        }
+      ]
+    },
+    {
+      "scene": "含 th/r/l 易混音",
+      "case": "D_clear",
+      "reference_text": "My mother makes breakfast.",
+      "recognized_text": "My mother makes breakfast.",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.957,
+      "word_count": 4,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 1.81,
+      "snr_db": 60.0,
+      "latency_ms": 902,
+      "words": [
+        {
+          "word": "My",
+          "start": 0.0,
+          "end": 0.2,
+          "probability": 0.873
+        },
+        {
+          "word": "mother",
+          "start": 0.2,
+          "end": 0.52,
+          "probability": 0.959
+        },
+        {
+          "word": "makes",
+          "start": 0.52,
+          "end": 0.78,
+          "probability": 0.998
+        },
+        {
+          "word": "breakfast.",
+          "start": 0.78,
+          "end": 1.26,
+          "probability": 0.999
+        }
+      ]
+    },
+    {
+      "scene": "带背景噪声",
+      "case": "A_noisy_snr8",
+      "reference_text": "Three thin fish swim in the sea.",
+      "recognized_text": "3 thin fish swim in the sea",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.833,
+      "word_count": 7,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 1.87,
+      "snr_db": 13.2,
+      "latency_ms": 943,
+      "words": [
+        {
+          "word": "3",
+          "start": 0.0,
+          "end": 0.22,
+          "probability": 0.25
+        },
+        {
+          "word": "thin",
+          "start": 0.22,
+          "end": 0.46,
+          "probability": 0.818
+        },
+        {
+          "word": "fish",
+          "start": 0.46,
+          "end": 0.74,
+          "probability": 0.881
+        },
+        {
+          "word": "swim",
+          "start": 0.74,
+          "end": 1.06,
+          "probability": 0.933
+        },
+        {
+          "word": "in",
+          "start": 1.06,
+          "end": 1.24,
+          "probability": 0.977
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.36,
+          "probability": 0.981
+        },
+        {
+          "word": "sea",
+          "start": 1.36,
+          "end": 1.56,
+          "probability": 0.994
+        }
+      ]
+    },
+    {
+      "scene": "带背景噪声长句",
+      "case": "LONG_noisy_snr10",
+      "reference_text": "I want to learn English every day and I read books with my mother after dinner.",
+      "recognized_text": "I want to learn English every day and I read books with my mother after dinner.",
+      "wer": 0.0,
+      "status": "ok",
+      "avg_confidence": 0.946,
+      "word_count": 16,
+      "provider": "whisper",
+      "model": "faster-whisper/base.en",
+      "duration": 4.06,
+      "snr_db": 15.0,
+      "latency_ms": 1000,
+      "words": [
+        {
+          "word": "I",
+          "start": 0.0,
+          "end": 0.16,
+          "probability": 0.898
+        },
+        {
+          "word": "want",
+          "start": 0.16,
+          "end": 0.34,
+          "probability": 0.992
+        },
+        {
+          "word": "to",
+          "start": 0.34,
+          "end": 0.5,
+          "probability": 0.998
+        },
+        {
+          "word": "learn",
+          "start": 0.5,
+          "end": 0.68,
+          "probability": 0.992
+        },
+        {
+          "word": "English",
+          "start": 0.68,
+          "end": 0.98,
+          "probability": 0.984
+        },
+        {
+          "word": "every",
+          "start": 0.98,
+          "end": 1.3,
+          "probability": 0.876
+        },
+        {
+          "word": "day",
+          "start": 1.3,
+          "end": 1.58,
+          "probability": 0.999
+        },
+        {
+          "word": "and",
+          "start": 1.58,
+          "end": 1.92,
+          "probability": 0.537
+        },
+        {
+          "word": "I",
+          "start": 1.92,
+          "end": 2.04,
+          "probability": 0.921
+        },
+        {
+          "word": "read",
+          "start": 2.04,
+          "end": 2.2,
+          "probability": 0.965
+        },
+        {
+          "word": "books",
+          "start": 2.2,
+          "end": 2.46,
+          "probability": 0.997
+        },
+        {
+          "word": "with",
+          "start": 2.46,
+          "end": 2.72,
+          "probability": 0.998
+        },
+        {
+          "word": "my",
+          "start": 2.72,
+          "end": 2.9,
+          "probability": 0.997
+        },
+        {
+          "word": "mother",
+          "start": 2.9,
+          "end": 3.16,
+          "probability": 0.984
+        },
+        {
+          "word": "after",
+          "start": 3.16,
+          "end": 3.48,
+          "probability": 0.997
+        },
+        {
+          "word": "dinner.",
+          "start": 3.48,
+          "end": 3.72,
+          "probability": 0.999
+        }
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "case": "A_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 95.6,
+      "accuracy": 96.6,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 95.6,
+      "phonemes": [],
+      "issues": [
+        "「three」识别置信度偏低（0.40），读音可能含糊"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "unclear",
+          "score": 85.2,
+          "recognized": "3",
+          "confidence": 0.397
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "correct",
+          "score": 92.3,
+          "recognized": "thin",
+          "confidence": 0.689
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 99.7,
+          "recognized": "fish",
+          "confidence": 0.988
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 99.6,
+          "recognized": "swim",
+          "confidence": 0.986
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "in",
+          "confidence": 0.994
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "the",
+          "confidence": 0.994
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "sea.",
+          "confidence": 0.991
+        }
+      ],
+      "asr_text": "3 thin fish swim in the sea.",
+      "asr_words": [
+        [
+          "3",
+          0.3970230519771576
+        ],
+        [
+          "thin",
+          0.6889101266860962
+        ],
+        [
+          "fish",
+          0.988204836845398
+        ],
+        [
+          "swim",
+          0.9857392907142639
+        ],
+        [
+          "in",
+          0.9940695762634277
+        ],
+        [
+          "the",
+          0.9941675662994385
+        ],
+        [
+          "sea.",
+          0.991341769695282
+        ]
+      ],
+      "duration": 1.87,
+      "snr_db": 40.4,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 912
+    },
+    {
+      "case": "A_slow",
+      "expected_issue": "慢速朗读（应判为合格，流利度可略降）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 98.6,
+      "accuracy": 97.5,
+      "fluency": 100.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 98.6,
+      "phonemes": [],
+      "issues": [
+        "「three」识别置信度偏低（0.47），读音可能含糊"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "unclear",
+          "score": 87.0,
+          "recognized": "3",
+          "confidence": 0.473
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "correct",
+          "score": 96.5,
+          "recognized": "thin",
+          "confidence": 0.857
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "fish",
+          "confidence": 0.991
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 99.6,
+          "recognized": "swim",
+          "confidence": 0.983
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.7,
+          "recognized": "in",
+          "confidence": 0.987
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.7,
+          "recognized": "the",
+          "confidence": 0.988
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "sea.",
+          "confidence": 0.994
+        }
+      ],
+      "asr_text": "3 thin fish swim in the sea.",
+      "asr_words": [
+        [
+          "3",
+          0.47311317920684814
+        ],
+        [
+          "thin",
+          0.8574316501617432
+        ],
+        [
+          "fish",
+          0.9910228252410889
+        ],
+        [
+          "swim",
+          0.9831075668334961
+        ],
+        [
+          "in",
+          0.9874217510223389
+        ],
+        [
+          "the",
+          0.9876378774642944
+        ],
+        [
+          "sea.",
+          0.9943990111351013
+        ]
+      ],
+      "duration": 2.76,
+      "snr_db": 36.4,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 908
+    },
+    {
+      "case": "A_accent_in",
+      "expected_issue": "非母语口音（不应只因口音判低分）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 85.0,
+      "accuracy": 86.8,
+      "fluency": 90.0,
+      "completeness": 85.7,
+      "reliable": false,
+      "confidence_level": "medium",
+      "confidence_reasons": [
+        "1 处差异只能定位到「疑似」（不构成严格最小对立对），可能是口音或连读造成的，不排除是发音问题，需老师复核"
+      ],
+      "quality_cap": 85.0,
+      "raw_overall": 87.4,
+      "phonemes": [
+        {
+          "word": "thin",
+          "index": 0,
+          "expected": "TH",
+          "heard": "T",
+          "position": "词首",
+          "advice": "/θ/ 读成了 /t/：不要用舌尖顶住上齿龈爆破，改成齿间摩擦送气。",
+          "confidence": "suspect",
+          "basis": "音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素）"
+        }
+      ],
+      "issues": [
+        "「three」识别置信度偏低（0.38），读音可能含糊",
+        "「thin」被识别为「ten」，词首的/th/ 疑似发成 /t/（疑似：音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素））",
+        "因录音/识别质量不足，总分已按 85 分封顶（原始计算 87.4）"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "unclear",
+          "score": 84.8,
+          "recognized": "3",
+          "confidence": 0.382
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "mispronounced",
+          "score": 28.3,
+          "recognized": "10",
+          "confidence": 0.299
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 97.8,
+          "recognized": "fish",
+          "confidence": 0.909
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 97.7,
+          "recognized": "swim",
+          "confidence": 0.907
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "in",
+          "confidence": 0.992
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.5,
+          "recognized": "the",
+          "confidence": 0.979
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.7,
+          "recognized": "sea.",
+          "confidence": 0.989
+        }
+      ],
+      "asr_text": "3 10 fish swim in the sea.",
+      "asr_words": [
+        [
+          "3",
+          0.3818192481994629
+        ],
+        [
+          "10",
+          0.2986266314983368
+        ],
+        [
+          "fish",
+          0.9085959196090698
+        ],
+        [
+          "swim",
+          0.9069229960441589
+        ],
+        [
+          "in",
+          0.9922090768814087
+        ],
+        [
+          "the",
+          0.9791836738586426
+        ],
+        [
+          "sea.",
+          0.9890176057815552
+        ]
+      ],
+      "duration": 1.92,
+      "snr_db": 60.0,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 890
+    },
+    {
+      "case": "A_accent_au",
+      "expected_issue": "澳音朗读（应判为合格）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 96.0,
+      "accuracy": 97.3,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 96.0,
+      "phonemes": [],
+      "issues": [],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "correct",
+          "score": 90.1,
+          "recognized": "3",
+          "confidence": 0.597
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "correct",
+          "score": 93.6,
+          "recognized": "thin",
+          "confidence": 0.739
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 98.9,
+          "recognized": "fish",
+          "confidence": 0.955
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 99.2,
+          "recognized": "swim",
+          "confidence": 0.967
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "in",
+          "confidence": 0.995
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "the",
+          "confidence": 0.992
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "sea.",
+          "confidence": 0.991
+        }
+      ],
+      "asr_text": "3 thin fish swim in the sea.",
+      "asr_words": [
+        [
+          "3",
+          0.597029447555542
+        ],
+        [
+          "thin",
+          0.7388423681259155
+        ],
+        [
+          "fish",
+          0.9554283022880554
+        ],
+        [
+          "swim",
+          0.967315137386322
+        ],
+        [
+          "in",
+          0.9952591061592102
+        ],
+        [
+          "the",
+          0.9921189546585083
+        ],
+        [
+          "sea.",
+          0.9911885261535645
+        ]
+      ],
+      "duration": 1.82,
+      "snr_db": 49.0,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 933
+    },
+    {
+      "case": "A_wrong_three_tree",
+      "expected_issue": "three 读成 tree（/θ/→/t/）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 89.3,
+      "accuracy": 90.3,
+      "fluency": 90.0,
+      "completeness": 85.7,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 89.3,
+      "phonemes": [
+        {
+          "word": "three",
+          "index": 0,
+          "expected": "TH",
+          "heard": "T",
+          "position": "词首",
+          "advice": "/θ/ 读成了 /t/：不要用舌尖顶住上齿龈爆破，改成齿间摩擦送气。",
+          "confidence": "exact"
+        }
+      ],
+      "issues": [
+        "「three」被识别为「tree」，词首的/th/ 疑似发成 /t/"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "mispronounced",
+          "score": 36.7,
+          "recognized": "Tree",
+          "confidence": 0.171
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "correct",
+          "score": 96.8,
+          "recognized": "thin",
+          "confidence": 0.872
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 99.4,
+          "recognized": "fish",
+          "confidence": 0.976
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "swim",
+          "confidence": 0.991
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "in",
+          "confidence": 0.997
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "the",
+          "confidence": 0.996
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "sea.",
+          "confidence": 0.993
+        }
+      ],
+      "asr_text": "Tree thin fish swim in the sea.",
+      "asr_words": [
+        [
+          "Tree",
+          0.17061354219913483
+        ],
+        [
+          "thin",
+          0.8716164231300354
+        ],
+        [
+          "fish",
+          0.9764490127563477
+        ],
+        [
+          "swim",
+          0.990656852722168
+        ],
+        [
+          "in",
+          0.9969242215156555
+        ],
+        [
+          "the",
+          0.9956389665603638
+        ],
+        [
+          "sea.",
+          0.993156373500824
+        ]
+      ],
+      "duration": 1.89,
+      "snr_db": 43.9,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 907
+    },
+    {
+      "case": "A_wrong_thin_sink",
+      "expected_issue": "thin 读成 sink（/θ/→/s/）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 85.0,
+      "accuracy": 84.4,
+      "fluency": 90.0,
+      "completeness": 85.7,
+      "reliable": false,
+      "confidence_level": "medium",
+      "confidence_reasons": [
+        "1 处差异只能定位到「疑似」（不构成严格最小对立对），可能是口音或连读造成的，不排除是发音问题，需老师复核"
+      ],
+      "quality_cap": 85.0,
+      "raw_overall": 86.1,
+      "phonemes": [
+        {
+          "word": "thin",
+          "index": 0,
+          "expected": "TH",
+          "heard": "S",
+          "position": "词首",
+          "advice": "/θ/ 读成了 /s/：舌尖要伸到上下齿之间轻送气，不要用牙齿挡成 /s/。",
+          "confidence": "suspect",
+          "basis": "音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素）"
+        }
+      ],
+      "issues": [
+        "「thin」被识别为「sink」，词首的/th/ 疑似发成 /s/（疑似：音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素））",
+        "因录音/识别质量不足，总分已按 85 分封顶（原始计算 86.1）"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "correct",
+          "score": 89.2,
+          "recognized": "3",
+          "confidence": 0.563
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "mispronounced",
+          "score": 26.2,
+          "recognized": "Sink",
+          "confidence": 0.551
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 92.2,
+          "recognized": "Fish",
+          "confidence": 0.683
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 90.4,
+          "recognized": "Swim",
+          "confidence": 0.611
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 95.1,
+          "recognized": "in",
+          "confidence": 0.799
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 98.8,
+          "recognized": "the",
+          "confidence": 0.953
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 98.8,
+          "recognized": "Sea",
+          "confidence": 0.952
+        }
+      ],
+      "asr_text": "3 Sink Fish Swim in the Sea",
+      "asr_words": [
+        [
+          "3",
+          0.5627180337905884
+        ],
+        [
+          "Sink",
+          0.5514723584055901
+        ],
+        [
+          "Fish",
+          0.6830704212188721
+        ],
+        [
+          "Swim",
+          0.6110894083976746
+        ],
+        [
+          "in",
+          0.7994627356529236
+        ],
+        [
+          "the",
+          0.9528995156288147
+        ],
+        [
+          "Sea",
+          0.9521587491035461
+        ]
+      ],
+      "duration": 1.9,
+      "snr_db": 45.2,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 953
+    },
+    {
+      "case": "A_missing_swim",
+      "expected_issue": "漏读 swim",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 84.9,
+      "accuracy": 82.3,
+      "fluency": 90.0,
+      "completeness": 85.7,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 84.9,
+      "phonemes": [],
+      "issues": [
+        "「thin」识别置信度偏低（0.51），读音可能含糊",
+        "「swim」没有识别到，疑似漏读"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "correct",
+          "score": 91.5,
+          "recognized": "3",
+          "confidence": 0.655
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "unclear",
+          "score": 88.0,
+          "recognized": "thin",
+          "confidence": 0.514
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 98.4,
+          "recognized": "fish",
+          "confidence": 0.935
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "missing",
+          "score": 0.0,
+          "recognized": null,
+          "confidence": null
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.1,
+          "recognized": "in",
+          "confidence": 0.964
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.6,
+          "recognized": "the",
+          "confidence": 0.983
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "sea.",
+          "confidence": 0.992
+        }
+      ],
+      "asr_text": "3 thin fish in the sea.",
+      "asr_words": [
+        [
+          "3",
+          0.6552192568778992
+        ],
+        [
+          "thin",
+          0.5143299102783203
+        ],
+        [
+          "fish",
+          0.9351819157600403
+        ],
+        [
+          "in",
+          0.9643153548240662
+        ],
+        [
+          "the",
+          0.9825998544692993
+        ],
+        [
+          "sea.",
+          0.9915034770965576
+        ]
+      ],
+      "duration": 1.56,
+      "snr_db": 54.4,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 915
+    },
+    {
+      "case": "A_noisy_snr8",
+      "expected_issue": "清晰朗读 + 8dB 白噪声（应降级不给高分）",
+      "target_text": "Three thin fish swim in the sea.",
+      "overall": 85.0,
+      "accuracy": 96.2,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": false,
+      "confidence_level": "medium",
+      "confidence_reasons": [
+        "信噪比一般（13.2 dB < 15.0 dB），评分可能偏低"
+      ],
+      "quality_cap": 85.0,
+      "raw_overall": 95.4,
+      "phonemes": [],
+      "issues": [
+        "「three」识别置信度偏低（0.25），读音可能含糊",
+        "因录音/识别质量不足，总分已按 85 分封顶（原始计算 95.4）"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "three",
+          "status": "unclear",
+          "score": 84.0,
+          "recognized": "3",
+          "confidence": 0.25
+        },
+        {
+          "index": 1,
+          "word": "thin",
+          "status": "correct",
+          "score": 95.5,
+          "recognized": "thin",
+          "confidence": 0.818
+        },
+        {
+          "index": 2,
+          "word": "fish",
+          "status": "correct",
+          "score": 97.1,
+          "recognized": "fish",
+          "confidence": 0.881
+        },
+        {
+          "index": 3,
+          "word": "swim",
+          "status": "correct",
+          "score": 98.4,
+          "recognized": "swim",
+          "confidence": 0.933
+        },
+        {
+          "index": 4,
+          "word": "in",
+          "status": "correct",
+          "score": 99.4,
+          "recognized": "in",
+          "confidence": 0.977
+        },
+        {
+          "index": 5,
+          "word": "the",
+          "status": "correct",
+          "score": 99.5,
+          "recognized": "the",
+          "confidence": 0.981
+        },
+        {
+          "index": 6,
+          "word": "sea",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "sea",
+          "confidence": 0.994
+        }
+      ],
+      "asr_text": "3 thin fish swim in the sea",
+      "asr_words": [
+        [
+          "3",
+          0.24987751245498657
+        ],
+        [
+          "thin",
+          0.8176416754722595
+        ],
+        [
+          "fish",
+          0.8805167078971863
+        ],
+        [
+          "swim",
+          0.9329829216003418
+        ],
+        [
+          "in",
+          0.9771968126296997
+        ],
+        [
+          "the",
+          0.9805991649627686
+        ],
+        [
+          "sea",
+          0.9938837885856628
+        ]
+      ],
+      "duration": 1.87,
+      "snr_db": 13.2,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 924
+    },
+    {
+      "case": "B_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "I like red flowers.",
+      "overall": 96.6,
+      "accuracy": 98.4,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 96.6,
+      "phonemes": [],
+      "issues": [],
+      "words": [
+        {
+          "index": 0,
+          "word": "i",
+          "status": "correct",
+          "score": 97.5,
+          "recognized": "I",
+          "confidence": 0.897
+        },
+        {
+          "index": 1,
+          "word": "like",
+          "status": "correct",
+          "score": 99.2,
+          "recognized": "like",
+          "confidence": 0.967
+        },
+        {
+          "index": 2,
+          "word": "red",
+          "status": "correct",
+          "score": 97.1,
+          "recognized": "red",
+          "confidence": 0.883
+        },
+        {
+          "index": 3,
+          "word": "flowers",
+          "status": "correct",
+          "score": 99.7,
+          "recognized": "flowers.",
+          "confidence": 0.987
+        }
+      ],
+      "asr_text": "I like red flowers.",
+      "asr_words": [
+        [
+          "I",
+          0.8967150449752808
+        ],
+        [
+          "like",
+          0.9672260880470276
+        ],
+        [
+          "red",
+          0.883082926273346
+        ],
+        [
+          "flowers.",
+          0.9874507188796997
+        ]
+      ],
+      "duration": 1.44,
+      "snr_db": 57.6,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 896
+    },
+    {
+      "case": "C_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "The boy reads a book.",
+      "overall": 95.0,
+      "accuracy": 95.4,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 95.0,
+      "phonemes": [],
+      "issues": [],
+      "words": [
+        {
+          "index": 0,
+          "word": "the",
+          "status": "correct",
+          "score": 97.5,
+          "recognized": "The",
+          "confidence": 0.9
+        },
+        {
+          "index": 1,
+          "word": "boy",
+          "status": "correct",
+          "score": 92.0,
+          "recognized": "Boy",
+          "confidence": 0.673
+        },
+        {
+          "index": 2,
+          "word": "reads",
+          "status": "correct",
+          "score": 94.4,
+          "recognized": "Reads",
+          "confidence": 0.772
+        },
+        {
+          "index": 3,
+          "word": "a",
+          "status": "correct",
+          "score": 97.6,
+          "recognized": "a",
+          "confidence": 0.901
+        },
+        {
+          "index": 4,
+          "word": "book",
+          "status": "correct",
+          "score": 95.7,
+          "recognized": "Book",
+          "confidence": 0.824
+        }
+      ],
+      "asr_text": "The Boy Reads a Book",
+      "asr_words": [
+        [
+          "The",
+          0.9001887440681458
+        ],
+        [
+          "Boy",
+          0.6731922626495361
+        ],
+        [
+          "Reads",
+          0.7717422842979431
+        ],
+        [
+          "a",
+          0.9008525013923645
+        ],
+        [
+          "Book",
+          0.8240952491760254
+        ]
+      ],
+      "duration": 1.37,
+      "snr_db": 60.0,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 893
+    },
+    {
+      "case": "D_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "My mother makes breakfast.",
+      "overall": 99.5,
+      "accuracy": 99.0,
+      "fluency": 100.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 99.5,
+      "phonemes": [],
+      "issues": [],
+      "words": [
+        {
+          "index": 0,
+          "word": "my",
+          "status": "correct",
+          "score": 96.9,
+          "recognized": "My",
+          "confidence": 0.873
+        },
+        {
+          "index": 1,
+          "word": "mother",
+          "status": "correct",
+          "score": 99.0,
+          "recognized": "mother",
+          "confidence": 0.959
+        },
+        {
+          "index": 2,
+          "word": "makes",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "makes",
+          "confidence": 0.998
+        },
+        {
+          "index": 3,
+          "word": "breakfast",
+          "status": "correct",
+          "score": 100.0,
+          "recognized": "breakfast.",
+          "confidence": 0.999
+        }
+      ],
+      "asr_text": "My mother makes breakfast.",
+      "asr_words": [
+        [
+          "My",
+          0.872510552406311
+        ],
+        [
+          "mother",
+          0.9586101770401001
+        ],
+        [
+          "makes",
+          0.99796462059021
+        ],
+        [
+          "breakfast.",
+          0.9992164373397827
+        ]
+      ],
+      "duration": 1.81,
+      "snr_db": 60.0,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 871
+    },
+    {
+      "case": "E_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "I want to play with my friends.",
+      "overall": 97.3,
+      "accuracy": 99.6,
+      "fluency": 90.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 97.3,
+      "phonemes": [],
+      "issues": [],
+      "words": [
+        {
+          "index": 0,
+          "word": "i",
+          "status": "correct",
+          "score": 97.6,
+          "recognized": "I",
+          "confidence": 0.904
+        },
+        {
+          "index": 1,
+          "word": "want",
+          "status": "correct",
+          "score": 99.8,
+          "recognized": "want",
+          "confidence": 0.99
+        },
+        {
+          "index": 2,
+          "word": "to",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "to",
+          "confidence": 0.998
+        },
+        {
+          "index": 3,
+          "word": "play",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "play",
+          "confidence": 0.997
+        },
+        {
+          "index": 4,
+          "word": "with",
+          "status": "correct",
+          "score": 100.0,
+          "recognized": "with",
+          "confidence": 0.998
+        },
+        {
+          "index": 5,
+          "word": "my",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "my",
+          "confidence": 0.996
+        },
+        {
+          "index": 6,
+          "word": "friends",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "friends.",
+          "confidence": 0.996
+        }
+      ],
+      "asr_text": "I want to play with my friends.",
+      "asr_words": [
+        [
+          "I",
+          0.9039281606674194
+        ],
+        [
+          "want",
+          0.9903870224952698
+        ],
+        [
+          "to",
+          0.9976039528846741
+        ],
+        [
+          "play",
+          0.997464656829834
+        ],
+        [
+          "with",
+          0.9984318614006042
+        ],
+        [
+          "my",
+          0.9958239793777466
+        ],
+        [
+          "friends.",
+          0.9964727759361267
+        ]
+      ],
+      "duration": 1.68,
+      "snr_db": 50.9,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 907
+    },
+    {
+      "case": "F_clear",
+      "expected_issue": "标准朗读（应判为合格）",
+      "target_text": "Victor and Vera visit very wet villages.",
+      "overall": 98.1,
+      "accuracy": 96.5,
+      "fluency": 100.0,
+      "completeness": 100.0,
+      "reliable": true,
+      "confidence_level": "high",
+      "confidence_reasons": [],
+      "quality_cap": 100.0,
+      "raw_overall": 98.1,
+      "phonemes": [],
+      "issues": [
+        "「very」识别置信度偏低（0.52），读音可能含糊"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "victor",
+          "status": "correct",
+          "score": 97.3,
+          "recognized": "Victor",
+          "confidence": 0.888
+        },
+        {
+          "index": 1,
+          "word": "and",
+          "status": "correct",
+          "score": 98.1,
+          "recognized": "and",
+          "confidence": 0.921
+        },
+        {
+          "index": 2,
+          "word": "vera",
+          "status": "correct",
+          "score": 93.6,
+          "recognized": "Vera",
+          "confidence": 0.738
+        },
+        {
+          "index": 3,
+          "word": "visit",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "visit",
+          "confidence": 0.995
+        },
+        {
+          "index": 4,
+          "word": "very",
+          "status": "unclear",
+          "score": 88.2,
+          "recognized": "very",
+          "confidence": 0.522
+        },
+        {
+          "index": 5,
+          "word": "wet",
+          "status": "correct",
+          "score": 98.3,
+          "recognized": "wet",
+          "confidence": 0.931
+        },
+        {
+          "index": 6,
+          "word": "villages",
+          "status": "correct",
+          "score": 99.9,
+          "recognized": "villages.",
+          "confidence": 0.996
+        }
+      ],
+      "asr_text": "Victor and Vera visit very wet villages.",
+      "asr_words": [
+        [
+          "Victor",
+          0.8884868621826172
+        ],
+        [
+          "and",
+          0.9213054776191711
+        ],
+        [
+          "Vera",
+          0.7382999062538147
+        ],
+        [
+          "visit",
+          0.9949583411216736
+        ],
+        [
+          "very",
+          0.5221108794212341
+        ],
+        [
+          "wet",
+          0.9307287335395813
+        ],
+        [
+          "villages.",
+          0.9964763522148132
+        ]
+      ],
+      "duration": 2.63,
+      "snr_db": 51.9,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 925
+    },
+    {
+      "case": "F_wrong_very_wery",
+      "expected_issue": "very 读成 wery（/v/→/w/）",
+      "target_text": "Victor and Vera visit very wet villages.",
+      "overall": 85.0,
+      "accuracy": 86.3,
+      "fluency": 100.0,
+      "completeness": 85.7,
+      "reliable": false,
+      "confidence_level": "medium",
+      "confidence_reasons": [
+        "1 处差异只能定位到「疑似」（不构成严格最小对立对），可能是口音或连读造成的，不排除是发音问题，需老师复核"
+      ],
+      "quality_cap": 85.0,
+      "raw_overall": 89.6,
+      "phonemes": [
+        {
+          "word": "very",
+          "index": 0,
+          "expected": "V",
+          "heard": "W",
+          "position": "词首",
+          "advice": "/v/ 读成了 /w/：上齿轻咬下唇摩擦，不要圆唇滑动。",
+          "confidence": "suspect",
+          "basis": "音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素）"
+        }
+      ],
+      "issues": [
+        "「very」被识别为「worry」，词首的/v/ 疑似发成 /w/（疑似：音素序列对齐后首个已知易混音不同（两侧长度不一致，无法精确到唯一音素））",
+        "因录音/识别质量不足，总分已按 85 分封顶（原始计算 89.6）"
+      ],
+      "words": [
+        {
+          "index": 0,
+          "word": "victor",
+          "status": "correct",
+          "score": 97.6,
+          "recognized": "Victor",
+          "confidence": 0.902
+        },
+        {
+          "index": 1,
+          "word": "and",
+          "status": "correct",
+          "score": 97.0,
+          "recognized": "and",
+          "confidence": 0.878
+        },
+        {
+          "index": 2,
+          "word": "vera",
+          "status": "correct",
+          "score": 96.2,
+          "recognized": "Vera",
+          "confidence": 0.847
+        },
+        {
+          "index": 3,
+          "word": "visit",
+          "status": "correct",
+          "score": 95.2,
+          "recognized": "visit",
+          "confidence": 0.806
+        },
+        {
+          "index": 4,
+          "word": "very",
+          "status": "mispronounced",
+          "score": 26.2,
+          "recognized": "Worry",
+          "confidence": 0.287
+        },
+        {
+          "index": 5,
+          "word": "wet",
+          "status": "correct",
+          "score": 94.6,
+          "recognized": "Wet",
+          "confidence": 0.781
+        },
+        {
+          "index": 6,
+          "word": "villages",
+          "status": "correct",
+          "score": 97.0,
+          "recognized": "Villages.",
+          "confidence": 0.879
+        }
+      ],
+      "asr_text": "Victor and Vera visit Worry Wet Villages.",
+      "asr_words": [
+        [
+          "Victor",
+          0.9023038744926453
+        ],
+        [
+          "and",
+          0.8778321743011475
+        ],
+        [
+          "Vera",
+          0.8473764061927795
+        ],
+        [
+          "visit",
+          0.8055336475372314
+        ],
+        [
+          "Worry",
+          0.287483636289835
+        ],
+        [
+          "Wet",
+          0.7810967564582825
+        ],
+        [
+          "Villages.",
+          0.8787014782428741
+        ]
+      ],
+      "duration": 2.63,
+      "snr_db": 44.4,
+      "provider": "local_rule",
+      "model": "faster-whisper/base.en + cmudict 规则评分",
+      "disclosures": {
+        "is_third_party_scoring_service": false,
+        "scores_are_rule_based": true,
+        "phoneme_level": "partial（仅最小对立对）",
+        "asr_text_is_not_pronunciation_score": true,
+        "note": "本 Provider 的分数由 ASR 词级置信度、音素相似度与时间特征计算得到，不是考试级音素评分；需要权威音素分请切换到讯飞/腾讯云 Provider。"
+      },
+      "latency_ms": 930
+    }
+  ]
+}
